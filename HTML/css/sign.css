@@ -202,3 +202,29 @@
     margin-bottom: 10px;
 }
 
+
+/* Phase 2 sign-up additions */
+.signup-box select {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 18px;
+    border: 1px solid #6B927C;
+    border-radius: 8px;
+    background-color: #073D2B;
+    color: white;
+}
+.signup-box input:valid,
+.signup-box select:valid {
+    border-color: #8DBA78;
+}
+.signup-box input:invalid,
+.signup-box select:invalid {
+    border-color: #C77B7B;
+}
+.form-message {
+    min-height: 20px;
+    margin-bottom: 12px;
+    color: #D5F15B;
+    text-align: center;
+    font-size: 14px;
+}

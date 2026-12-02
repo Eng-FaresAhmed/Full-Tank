@@ -28,7 +28,7 @@
         </a>
 
         <nav>
-            <ul class="nav-links">
+            <ul class="nav-links" id="main-nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="recipes.html">Recipes</a></li>
                 <li><a href="index.html#categories">Categories</a></li>
@@ -40,7 +40,7 @@
             </ul>
         </nav>
 
-        <div class="nav-buttons">
+        <div class="nav-buttons" id="nav-buttons">
             <a href="login.html" class="login-btn">Login</a>
             <a href="signup.html" class="signup-btn">Sign Up</a>
         </div>
@@ -134,81 +134,12 @@
         <span>Discover some of our most loved dishes.</span>
     </div>
 
-    <div class="recipe-container" id="home-recipes">
-
-        <!-- Recipe 1 -->
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="Creamy Pasta">
-
-            <div class="recipe-info">
-                <p class="recipe-category">ITALIAN</p>
-                <h3>Creamy Garlic Pasta</h3>
-                <p>A delicious pasta with creamy garlic sauce.</p>
-
-                <div class="recipe-details">
-                    <span>⏱ 25 min</span>
-                    <span>⭐ 4.9</span>
-                </div>
-
-                <a href="recipe-details.html" class="recipe-btn">View Recipe</a>
-            </div>
-        </div>
-
-        <!-- Recipe 2 -->
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600" alt="Grilled Meat">
-
-            <div class="recipe-info">
-                <p class="recipe-category">MEDITERRANEAN</p>
-                <h3>Grilled Beef Steak</h3>
-                <p>Juicy grilled beef with fresh herbs and spices.</p>
-
-                <div class="recipe-details">
-                    <span>⏱ 40 min</span>
-                    <span>⭐ 4.8</span>
-                </div>
-
-                <a href="recipe-details.html" class="recipe-btn">View Recipe</a>
-            </div>
-        </div>
-
-        <!-- Recipe 3 -->
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600" alt="Grilled Salmon">
-
-            <div class="recipe-info">
-                <p class="recipe-category">HEALTHY</p>
-                <h3>Honey Glazed Salmon</h3>
-                <p>Fresh salmon with a sweet and tasty glaze.</p>
-
-                <div class="recipe-details">
-                    <span>⏱ 30 min</span>
-                    <span>⭐ 4.9</span>
-                </div>
-
-                <a href="recipe-details.html" class="recipe-btn">View Recipe</a>
-            </div>
-        </div>
-
-        <!-- Recipe 4 -->
-        <div class="recipe-card">
-            <img src="https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=600" alt="Mushroom Risotto">
-
-            <div class="recipe-info">
-                <p class="recipe-category">JAPANESE</p>
-                <h3>Mushroom Risotto</h3>
-                <p>A warm and creamy dish full of rich flavor.</p>
-
-                <div class="recipe-details">
-                    <span>⏱ 35 min</span>
-                    <span>⭐ 4.7</span>
-                </div>
-
-                <a href="recipe-details.html" class="recipe-btn">View Recipe</a>
-            </div>
-        </div>
-
+    <div class="recipe-container" id="home-recipes" aria-live="polite">
+        <!-- Recipe cards are rendered from localStorage by index.js. -->
     </div>
+    <p id="home-empty-state" class="home-empty-state" hidden>
+        No recipes are available yet. Please check back soon.
+    </p>
 
     <div class="view-all">
         <a href="recipes.html">Explore All Recipes →</a>
@@ -234,6 +165,9 @@
     <p>Contact us: support@fulltank.com | +20 123 456 789</p>
     <p>&copy; 2026 FullTank. All rights reserved.</p>
 </footer>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
 <script src="js/index.js"></script>
 </body>
 

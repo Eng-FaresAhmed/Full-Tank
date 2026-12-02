@@ -56,7 +56,7 @@
                 Welcome back! Discover more delicious recipes.
             </p>
 
-        <form action="index.html" method="get">
+        <form id="login-form">
                 <label for="email">Email Address</label>
 
                 <input type="email" id="email" name="email"
@@ -74,6 +74,7 @@
                 </button>
 
             </form>
+            <p id="login-message" class="form-message" role="alert" aria-live="polite"></p>
 
             <p class="signup-text">
                 Don't have an account?
@@ -89,5 +90,9 @@
 
     </section>
 
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/login.js"></script>
 </body>
 </html>

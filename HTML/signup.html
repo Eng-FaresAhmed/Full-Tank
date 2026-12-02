@@ -1,37 +1,17 @@
-<!-- Fares -->
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up - FullTank</title>
-<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/sign.css">
-    
 </head>
-
-
-
-
-
-
-
-
-
-
-
 <body>
-
-    <!-- Navigation Bar -->
     <header class="navbar">
-
-        <a href="index.html" class="logo">
-            Full<span>Tank</span>
-        </a>
-
-        <nav>
-            <ul class="nav-links">
+        <a href="index.html" class="logo">Full<span>Tank</span></a>
+        <nav aria-label="Main navigation">
+            <ul class="nav-links" id="main-nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="recipes.html">Recipes</a></li>
                 <li><a href="index.html#categories">Categories</a></li>
@@ -39,60 +19,62 @@
                 <li><a href="index.html#contact">Contact</a></li>
             </ul>
         </nav>
-
-        <div class="nav-buttons">
+        <div class="nav-buttons" id="nav-buttons">
             <a href="login.html" class="login-btn">Login</a>
             <a href="signup.html" class="signup-btn">Sign Up</a>
         </div>
-
     </header>
 
+    <main>
+        <section class="signup-section">
+            <div class="signup-box">
+                <p class="signup-small-title">JOIN OUR COMMUNITY</p>
+                <h1>Create Your Account</h1>
+                <p class="signup-description">Sign up and start discovering delicious recipes!</p>
 
-    <!-- Sign Up Section -->
-    <section class="signup-section">
+                <p id="signup-message" class="form-message" role="status" aria-live="polite"></p>
 
-        <div class="signup-box">
+                <form id="signup-form">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username"
+                        placeholder="Choose a username" required minlength="3" maxlength="20"
+                        pattern="[A-Za-z0-9_]+" title="Use letters, digits and underscores only."
+                        autocomplete="username">
 
-            <p class="signup-small-title">JOIN OUR COMMUNITY</p>
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email"
+                        placeholder="Enter your email" required autocomplete="email">
 
-            <h1>Create Your Account</h1>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                        placeholder="Create a password" required minlength="8"
+                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                        title="Use at least 8 characters, including uppercase, lowercase and a number."
+                        autocomplete="new-password">
 
-            <p class="signup-description">
-                Sign up and start discovering delicious recipes!
-            </p>
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" name="confirm-password"
+                        placeholder="Confirm your password" required autocomplete="new-password">
 
-            <form action="index.html" method="get">
-                <label for="fullname">Full Name</label>
-                <input type="text" id="fullname" name="fullname"
-                    placeholder="Enter your full name" required>
+                    <label for="role">Account Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="user">User</option>
+                        <option value="admin">Administrator</option>
+                    </select>
 
-                <label for="email">Email Address</label>
-                <input type="email" id="email" name="email"
-                    placeholder="Enter your email" required>
+                    <button type="submit" class="create-account-btn">Create Account</button>
+                </form>
 
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password"
-                    placeholder="Create a password" required>
+                <p class="login-text">Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </section>
+    </main>
 
-                <label for="confirm-password">Confirm Password</label>
-                <input type="password" id="confirm-password"
-                    name="confirm-password"
-                    placeholder="Confirm your password" required>
-
-                <button type="submit" class="create-account-btn">
-                    Create Account
-                </button>
-
-            </form>
-
-            <p class="login-text">
-                Already have an account?
-                <a href="login.html">Login</a>
-            </p>
-
-        </div>
-
-    </section>
-
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/signup.js"></script>
 </body>
 </html>

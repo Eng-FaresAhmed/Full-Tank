@@ -1,5 +1,4 @@
 
-const STORAGE_KEY = "fullTankRecipes";
 
 const grid = document.getElementById("rc-grid");
 const countElement = document.getElementById("rc-count");
@@ -12,7 +11,7 @@ const emptyState = document.getElementById("no-results");
 
 // Get saved recipes
 function getSavedRecipes() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    return FullTankStorage.getRecipes();
 }
 
 // Create recipe card
@@ -102,7 +101,7 @@ function applyFilters() {
 
         const ingredients = card.dataset.customRecipe === "true"
             ? getSavedRecipes()
-                .find(recipe => recipe.id === card.dataset.id)
+                .find(recipe => String(recipe.id) === String(card.dataset.id))
                 ?.ingredients?.map(item => item.name.toLowerCase()).join(" ") || ""
             : "";
 

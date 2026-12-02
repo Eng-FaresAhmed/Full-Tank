@@ -420,3 +420,18 @@ hero-categories {
         font-size: 26px;
     }
 }
+
+/* Phase 2: homepage empty state and signed-in navbar label */
+.home-empty-state {
+    text-align: center;
+    color: #C5D4CA;
+    padding: 24px 12px;
+}
+.home-empty-state[hidden] {
+    display: none;
+}
+.nav-user-name {
+    color: #D5F15B;
+    margin-right: 18px;
+    font-size: 14px;
+}
