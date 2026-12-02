@@ -12,6 +12,11 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Navbar (built by nav.js) - dark bar so the white logo is readable */
+.navbar {
+    background: #073D2B;
+}
+
 .admin-header {
     background: #073D2B;
     color: #ffffff;
@@ -154,8 +159,9 @@ h1 {
 
 .filters {
     display: flex;
+    align-items: flex-end;
     gap: 16px;
-    margin-bottom: 22px;
+    margin-bottom: 14px;
 }
 
 .recipe-search-box {
@@ -228,6 +234,7 @@ h1 {
 }
 
 .recipe-description {
+    max-width: 320px;
     margin-top: 5px;
     color: #829087;
     font-size: 12px;
@@ -290,12 +297,6 @@ h1 {
     font-size: 14px;
 }
 
-.demo-note {
-    margin: 20px 0 0;
-    color: #829087;
-    font-size: 12px;
-}
-
 .admin-footer {
     padding: 20px;
     background: #073D2B;
@@ -306,6 +307,117 @@ h1 {
 
 .admin-footer p {
     margin: 0;
+}
+
+/* Clear filters button, result count and status message */
+.clear-button {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #d6e0d8;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #294b3b;
+    font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.clear-button:hover {
+    background: #f2f6f1;
+}
+
+.result-count {
+    margin: 0 0 12px;
+    color: #65766d;
+    font-size: 13px;
+}
+
+.status-message {
+    margin: 0 0 14px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.status-message.success {
+    background: #e5f1e8;
+    color: #10543B;
+}
+
+.status-message.error {
+    background: #fbe7e7;
+    color: #8f2f2f;
+}
+
+/* Delete confirmation dialog.
+   style.css resets every margin to 0, so margin: auto is needed to center it. */
+.delete-dialog {
+    margin: auto;
+    width: 90%;
+    max-width: 440px;
+    padding: 26px;
+    border: 0;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #17392c;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.delete-dialog::backdrop {
+    background: rgba(7, 61, 43, 0.55);
+}
+
+.delete-dialog h2 {
+    margin: 0 0 14px;
+    color: #073D2B;
+    font-size: 21px;
+}
+
+.delete-dialog p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.delete-favorites {
+    color: #65766d;
+}
+
+.delete-warning {
+    color: #b13b3b;
+    font-weight: bold;
+}
+
+.dialog-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-button,
+.confirm-delete-button {
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.cancel-button {
+    border: 1px solid #d6e0d8;
+    background: #ffffff;
+    color: #294b3b;
+}
+
+.confirm-delete-button {
+    border: 0;
+    background: #b13b3b;
+    color: #ffffff;
+}
+
+.confirm-delete-button:hover {
+    background: #962f2f;
 }
 
 @media (max-width: 760px) {
@@ -329,6 +441,10 @@ h1 {
 
     .filter-box {
         width: 100%;
+    }
+
+    .filters {
+        align-items: stretch;
     }
 
     .recipes-panel {
