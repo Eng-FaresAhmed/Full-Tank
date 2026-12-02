@@ -1,5 +1,4 @@
 
-/* Recipe Form Section */
 
 .recipe-form-section {
     padding: 70px 20px;
@@ -15,7 +14,6 @@
     border: 1px solid #7A9B85;
     border-radius: 18px;
 }
-
 
 /* Form Heading */
 
@@ -45,7 +43,6 @@
     line-height: 1.7;
     font-size: 14px;
 }
-
 
 /* Form Groups */
 
@@ -102,7 +99,6 @@
     line-height: 1.6;
 }
 
-
 /* Ingredients Section */
 
 .ingredients-section {
@@ -125,11 +121,11 @@
     margin-bottom: 25px;
 }
 
-
 /* Ingredient Rows */
 
 .ingredient-row {
     display: flex;
+    align-items: center;
     gap: 15px;
     margin-bottom: 20px;
 }
@@ -143,7 +139,6 @@
     flex: 1;
     min-width: 0;
 }
-
 
 /* Add Ingredient Button */
 
@@ -162,6 +157,30 @@
     color: #073D2B;
 }
 
+/* Remove Ingredient Button */
+
+.remove-ingredient-btn {
+    background-color: transparent;
+    color: #ffaaaa;
+    border: 1px solid #ffaaaa;
+    padding: 10px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.remove-ingredient-btn:hover {
+    background-color: #ffaaaa;
+    color: #073D2B;
+}
+
+/* Image Status */
+
+.image-status {
+    color: #D5F15B;
+    font-size: 13px;
+    margin-top: 10px;
+}
 
 /* Form Buttons */
 
@@ -206,7 +225,6 @@
     background-color: #C2DF42;
 }
 
-
 /* Responsive Design */
 
 @media screen and (max-width: 600px) {
@@ -221,6 +239,11 @@
 
     .ingredient-row {
         flex-direction: column;
+        align-items: stretch;
+    }
+
+    .remove-ingredient-btn {
+        align-self: flex-start;
     }
 
     .form-buttons {
@@ -234,4 +257,3 @@
     }
 
 }
-

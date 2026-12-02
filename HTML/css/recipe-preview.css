@@ -1,5 +1,4 @@
 
-/* Preview Section */
 
 .preview-section {
     padding: 70px 20px;
@@ -11,7 +10,6 @@
     max-width: 1000px;
     margin: auto;
 }
-
 
 /* Preview Heading */
 
@@ -42,7 +40,6 @@
     line-height: 1.7;
 }
 
-
 /* Preview Card */
 
 .preview-card {
@@ -51,7 +48,6 @@
     border-radius: 18px;
     overflow: hidden;
 }
-
 
 /* Recipe Image */
 
@@ -67,7 +63,6 @@
     object-fit: cover;
     display: block;
 }
-
 
 /* Recipe Information */
 
@@ -99,7 +94,6 @@
     line-height: 1.8;
 }
 
-
 /* Preview Content */
 
 .preview-content {
@@ -115,7 +109,6 @@
     font-size: 23px;
     margin-bottom: 22px;
 }
-
 
 /* Ingredients List */
 
@@ -140,7 +133,6 @@
     text-align: right;
 }
 
-
 /* Cooking Instructions */
 
 .preview-instructions ol {
@@ -159,7 +151,6 @@
     font-weight: bold;
 }
 
-
 /* Preview Actions */
 
 .preview-actions {
@@ -171,13 +162,16 @@
     border-top: 1px solid #47735B;
 }
 
-.preview-actions a {
+.preview-actions a,
+.preview-actions button {
     padding: 13px 24px;
     border-radius: 25px;
     text-decoration: none;
     font-size: 14px;
     font-weight: bold;
+    cursor: pointer;
     transition: 0.3s;
+    font-family: Arial, sans-serif;
 }
 
 .edit-recipe-btn {
@@ -194,12 +188,12 @@
 .confirm-recipe-btn {
     background-color: #D5F15B;
     color: #073D2B;
+    border: none;
 }
 
 .confirm-recipe-btn:hover {
     background-color: #C2DF42;
 }
-
 
 /* Responsive Design */
 
@@ -227,7 +221,8 @@
         flex-direction: column;
     }
 
-    .preview-actions a {
+    .preview-actions a,
+    .preview-actions button {
         text-align: center;
     }
 

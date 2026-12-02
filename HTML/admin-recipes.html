@@ -1,17 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>FullTank | Admin Recipes</title>
 
     <link rel="stylesheet" href="css/style.css">
-   
     <link rel="stylesheet" href="css/admin-recipes.css">
 </head>
+
 <body>
+
+    <!-- Navigation Bar -->
     <header class="navbar">
-        <a href="index.html" class="logo">Full<span>Tank</span></a>
+
+        <a href="index.html" class="logo">
+            Full<span>Tank</span>
+        </a>
+
         <nav>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
@@ -19,63 +27,125 @@
                 <li><a href="admin-recipes.html">Dashboard</a></li>
             </ul>
         </nav>
+
         <div class="nav-buttons">
             <a href="login.html" class="login-btn">Log out</a>
         </div>
+
     </header>
 
+    <!-- Dashboard -->
     <main class="admin-container">
+
+        <!-- Page Heading -->
         <section class="page-heading">
+
             <div>
                 <p class="eyebrow">ADMINISTRATION</p>
+
                 <h1>Recipe Dashboard</h1>
-                <p class="subtitle">View and manage the recipes available on FullTank.</p>
+
+                <p class="subtitle">
+                    View and manage the recipes available on FullTank.
+                </p>
             </div>
-            <a class="add-button" href="recipe-form.html">+ Add New Recipe</a>
+
+            <a class="add-button" href="recipe-form.html">
+                + Add New Recipe
+            </a>
+
         </section>
 
+        <!-- Dashboard Statistics -->
         <section class="dashboard-stats" aria-label="Recipe summary">
+
             <div class="stat-card">
+
                 <span class="stat-label">Total Recipes</span>
-                <strong id="recipe-count">4</strong>
+
+                <strong id="recipe-count">0</strong>
+
             </div>
+
             <div class="stat-card">
+
                 <span class="stat-label">Main Courses</span>
-                <strong id="main-count">2</strong>
+
+                <strong id="main-count">0</strong>
+
             </div>
+
             <div class="stat-card">
+
                 <span class="stat-label">Desserts</span>
-                <strong id="dessert-count">1</strong>
+
+                <strong id="dessert-count">0</strong>
+
             </div>
+
         </section>
 
+        <!-- Recipes Panel -->
         <section class="recipes-panel">
+
             <div class="panel-heading">
+
                 <div>
                     <h2>All Recipes</h2>
-                    <p>Search, filter, or choose an action for a recipe.</p>
+
+                    <p>
+                        Search, filter, or choose an action for a recipe.
+                    </p>
                 </div>
+
             </div>
 
+            <!-- Search and Filter -->
             <div class="filters">
+
                 <div class="recipe-search-box">
-                    <label for="recipe-search">Search recipes</label>
-                    <input type="search" id="recipe-search" placeholder="Search by recipe name or ID">
+
+                    <label for="recipe-search">
+                        Search recipes
+                    </label>
+
+                    <input
+                        type="search"
+                        id="recipe-search"
+                        placeholder="Search by recipe name or ID"
+                    >
+
                 </div>
+
                 <div class="filter-box">
-                    <label for="course-filter">Course</label>
+
+                    <label for="course-filter">
+                        Course
+                    </label>
+
                     <select id="course-filter">
+
                         <option value="all">All Courses</option>
+
                         <option value="Appetizer">Appetizer</option>
+
                         <option value="Main Course">Main Course</option>
+
                         <option value="Dessert">Dessert</option>
+
                     </select>
+
                 </div>
+
             </div>
 
+            <!-- Recipes Table -->
             <div class="table-wrapper">
+
                 <table class="recipes-table">
+
                     <thead>
+
                         <tr>
                             <th>Recipe</th>
                             <th>Recipe ID</th>
@@ -83,73 +153,236 @@
                             <th>Ingredients</th>
                             <th>Actions</th>
                         </tr>
+
                     </thead>
+
                     <tbody id="recipe-table-body">
-                        <tr data-id="R001" data-course="Main Course" data-name="Creamy Chicken Pasta">
+
+                        <!-- Existing Demo Recipes -->
+
+                        <tr
+                            data-id="R001"
+                            data-course="Main Course"
+                            data-name="Creamy Chicken Pasta"
+                        >
+
                             <td>
-                                <div class="recipe-name">Creamy Chicken Pasta</div>
-                                <div class="recipe-description">Creamy pasta with chicken and herbs</div>
+                                <div class="recipe-name">
+                                    Creamy Chicken Pasta
+                                </div>
+
+                                <div class="recipe-description">
+                                    Creamy pasta with chicken and herbs
+                                </div>
                             </td>
+
                             <td>R001</td>
-                            <td><span class="course-tag main-course">Main Course</span></td>
+
+                            <td>
+                                <span class="course-tag main-course">
+                                    Main Course
+                                </span>
+                            </td>
+
                             <td>Chicken, pasta, cream</td>
+
                             <td class="actions">
-                                <a class="action-link edit-link" href="recipe-form.html?id=R001">Edit</a>
-                                <button class="action-link delete-button" type="button">Delete</button>
+
+                                <a
+                                    class="action-link edit-link"
+                                    href="recipe-form.html"
+                                >
+                                    Edit
+                                </a>
+
+                                <button
+                                    class="action-link delete-button"
+                                    type="button"
+                                >
+                                    Delete
+                                </button>
+
                             </td>
+
                         </tr>
-                        <tr data-id="R002" data-course="Appetizer" data-name="Fresh Garden Salad">
+
+                        <tr
+                            data-id="R002"
+                            data-course="Appetizer"
+                            data-name="Fresh Garden Salad"
+                        >
+
                             <td>
-                                <div class="recipe-name">Fresh Garden Salad</div>
-                                <div class="recipe-description">A light salad with fresh vegetables</div>
+
+                                <div class="recipe-name">
+                                    Fresh Garden Salad
+                                </div>
+
+                                <div class="recipe-description">
+                                    A light salad with fresh vegetables
+                                </div>
+
                             </td>
+
                             <td>R002</td>
-                            <td><span class="course-tag appetizer">Appetizer</span></td>
+
+                            <td>
+                                <span class="course-tag appetizer">
+                                    Appetizer
+                                </span>
+                            </td>
+
                             <td>Lettuce, tomato, cucumber</td>
+
                             <td class="actions">
-                                <a class="action-link edit-link" href="recipe-form.html?id=R002">Edit</a>
-                                <button class="action-link delete-button" type="button">Delete</button>
+
+                                <a
+                                    class="action-link edit-link"
+                                    href="recipe-form.html"
+                                >
+                                    Edit
+                                </a>
+
+                                <button
+                                    class="action-link delete-button"
+                                    type="button"
+                                >
+                                    Delete
+                                </button>
+
                             </td>
+
                         </tr>
-                        <tr data-id="R003" data-course="Dessert" data-name="Chocolate Brownies">
+
+                        <tr
+                            data-id="R003"
+                            data-course="Dessert"
+                            data-name="Chocolate Brownies"
+                        >
+
                             <td>
-                                <div class="recipe-name">Chocolate Brownies</div>
-                                <div class="recipe-description">Soft chocolate brownies</div>
+
+                                <div class="recipe-name">
+                                    Chocolate Brownies
+                                </div>
+
+                                <div class="recipe-description">
+                                    Soft chocolate brownies
+                                </div>
+
                             </td>
+
                             <td>R003</td>
-                            <td><span class="course-tag dessert">Dessert</span></td>
-                            <td>Chocolate, flour, eggs</td>
-                            <td class="actions">
-                                <a class="action-link edit-link" href="recipe-form.html?id=R003">Edit</a>
-                                <button class="action-link delete-button" type="button">Delete</button>
-                            </td>
-                        </tr>
-                        <tr data-id="R004" data-course="Main Course" data-name="Grilled Chicken Rice">
+
                             <td>
-                                <div class="recipe-name">Grilled Chicken Rice</div>
-                                <div class="recipe-description">Grilled chicken served with rice</div>
+                                <span class="course-tag dessert">
+                                    Dessert
+                                </span>
                             </td>
-                            <td>R004</td>
-                            <td><span class="course-tag main-course">Main Course</span></td>
-                            <td>Chicken, rice, spices</td>
+
+                            <td>Chocolate, flour, eggs</td>
+
                             <td class="actions">
-                                <a class="action-link edit-link" href="recipe-form.html?id=R004">Edit</a>
-                                <button class="action-link delete-button" type="button">Delete</button>
+
+                                <a
+                                    class="action-link edit-link"
+                                    href="recipe-form.html"
+                                >
+                                    Edit
+                                </a>
+
+                                <button
+                                    class="action-link delete-button"
+                                    type="button"
+                                >
+                                    Delete
+                                </button>
+
                             </td>
+
                         </tr>
+
+                        <tr
+                            data-id="R004"
+                            data-course="Main Course"
+                            data-name="Grilled Chicken Rice"
+                        >
+
+                            <td>
+
+                                <div class="recipe-name">
+                                    Grilled Chicken Rice
+                                </div>
+
+                                <div class="recipe-description">
+                                    Grilled chicken served with rice
+                                </div>
+
+                            </td>
+
+                            <td>R004</td>
+
+                            <td>
+                                <span class="course-tag main-course">
+                                    Main Course
+                                </span>
+                            </td>
+
+                            <td>Chicken, rice, spices</td>
+
+                            <td class="actions">
+
+                                <a
+                                    class="action-link edit-link"
+                                    href="recipe-form.html"
+                                >
+                                    Edit
+                                </a>
+
+                                <button
+                                    class="action-link delete-button"
+                                    type="button"
+                                >
+                                    Delete
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- New Recipes Will Be Added Here -->
+
                     </tbody>
+
                 </table>
+
             </div>
 
-            <p class="empty-message" id="empty-message" hidden>No recipes found. Try another search or course.</p>
-            <p class="demo-note">Phase 1 demo: actions update this page only; no database is connected.</p>
+            <p
+                class="empty-message"
+                id="empty-message"
+                hidden
+            >
+                No recipes found. Try another search or course.
+            </p>
+
+            <p class="demo-note">
+                FullTank Recipe Dashboard
+            </p>
+
         </section>
+
     </main>
 
+    <!-- Footer -->
     <footer class="admin-footer">
+
         <p>© 2026 FullTank — Admin Dashboard</p>
+
     </footer>
 
-    
+    <!-- JavaScript -->
+    <script src="js/admin-recipes.js"></script>
+
 </body>
 </html>

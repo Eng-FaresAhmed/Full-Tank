@@ -1,5 +1,7 @@
 <!-- Ayat -->
  
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -38,7 +40,6 @@
 
     </header>
 
-
     <!-- Preview Section -->
     <section class="preview-section">
 
@@ -58,29 +59,36 @@
 
             </div>
 
-
             <!-- Recipe Card -->
             <div class="preview-card">
 
-                <!-- Recipe Image (empty until an image is chosen) -->
+                <!-- Recipe Image -->
                 <div class="preview-image">
 
-                    <img id="preview-img" alt="Recipe image" style="display: none;">
+                    <img
+                        id="preview-img"
+                        alt="Recipe image"
+                        style="display: none;"
+                    >
 
                 </div>
-
 
                 <!-- Recipe Information -->
                 <div class="preview-info">
 
-                    <span class="recipe-category" id="preview-course"></span>
+                    <span
+                        class="recipe-category"
+                        id="preview-course"
+                    ></span>
 
                     <h2 id="preview-name"></h2>
 
-                    <p class="recipe-description" id="preview-description"></p>
+                    <p
+                        class="recipe-description"
+                        id="preview-description"
+                    ></p>
 
                 </div>
-
 
                 <!-- Ingredients + Instructions -->
                 <div class="preview-content">
@@ -89,10 +97,12 @@
 
                         <h3>Ingredients</h3>
 
-                        <ul class="ingredients-list" id="preview-ingredients"></ul>
+                        <ul
+                            class="ingredients-list"
+                            id="preview-ingredients"
+                        ></ul>
 
                     </div>
-
 
                     <div class="preview-instructions">
 
@@ -104,17 +114,23 @@
 
                 </div>
 
-
                 <!-- Preview Actions -->
                 <div class="preview-actions">
 
-                    <a href="recipe-form.html" class="edit-recipe-btn">
+                    <a
+                        href="recipe-form.html"
+                        class="edit-recipe-btn"
+                    >
                         ← Edit Recipe
                     </a>
 
-                    <a href="admin-recipes.html" class="confirm-recipe-btn">
+                    <button
+                        type="button"
+                        class="confirm-recipe-btn"
+                        id="confirm-recipe-btn"
+                    >
                         Confirm Recipe
-                    </a>
+                    </button>
 
                 </div>
 
@@ -124,57 +140,7 @@
 
     </section>
 
-
-    <script>
-        // Read the recipe saved by the form page
-        var data = JSON.parse(sessionStorage.getItem("recipeData"));
-
-        if (!data) {
-            
-            window.location.href = "recipe-form.html";
-        } else {
-            document.getElementById("preview-course").textContent = (data["course"] || "").toUpperCase();
-            document.getElementById("preview-name").textContent = data["recipe-name"] || "";
-            document.getElementById("preview-description").textContent = data["description"] || "";
-
-        
-            if (data["image"]) {
-                var previewImg = document.getElementById("preview-img");
-                previewImg.src = data["image"];
-                previewImg.style.display = "block";
-            }
-
-            
-            var ingredientsList = document.getElementById("preview-ingredients");
-            var i = 1;
-            while (data["ingredient-" + i] !== undefined) {
-                var name = data["ingredient-" + i].trim();
-                var qty = (data["quantity-" + i] || "").trim();
-                if (name) {
-                    var li = document.createElement("li");
-                    var nameSpan = document.createElement("span");
-                    var qtySpan = document.createElement("span");
-                    nameSpan.textContent = name;
-                    qtySpan.textContent = qty;
-                    li.appendChild(nameSpan);
-                    li.appendChild(qtySpan);
-                    ingredientsList.appendChild(li);
-                }
-                i++;
-            }
-
-            var stepsList = document.getElementById("preview-instructions");
-            (data["instructions"] || "").split("\n").forEach(function (line) {
-                line = line.trim();
-                if (line) {
-                    var li = document.createElement("li");
-                    li.textContent = line;
-                    stepsList.appendChild(li);
-                }
-            });
-        }
-    </script>
+    <script src="js/recipe-preview.js"></script>
 
 </body>
-
 </html>
