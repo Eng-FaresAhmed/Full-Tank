@@ -425,3 +425,8 @@ body.recipes-body {
         gap: 6px;
     }
 }
+
+/* Keeps the page hidden until the JavaScript guard passes */
+[hidden] {
+    display: none !important;
+}
