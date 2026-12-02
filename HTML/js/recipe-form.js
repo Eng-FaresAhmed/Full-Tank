@@ -7,21 +7,37 @@ const ingredientsContainer = document.getElementById("ingredients-container");
 const addIngredientBtn = document.getElementById("add-ingredient-btn");
 const imageInput = document.getElementById("recipe-image");
 
-const STORAGE_KEY = "fullTankRecipes";
-
 const params = new URLSearchParams(window.location.search);
 const editId = params.get("edit");
 
 let savedRecipe = null;
 let currentImage = "";
 
+// Migrate old recipes to the project's shared storage, if needed
+function migrateOldRecipes() {
+    const oldRecipes = JSON.parse(
+        localStorage.getItem("fullTankRecipes") || "[]"
+    );
+
+    const currentRecipes = FullTankStorage.getRecipes();
+
+    if (currentRecipes.length === 0 && oldRecipes.length > 0) {
+        FullTankStorage.saveRecipes(oldRecipes);
+    }
+}
+
+function getRecipes() {
+    migrateOldRecipes();
+    return FullTankStorage.getRecipes();
+}
+
 // Load existing recipe or edited draft
 if (editId) {
-    const recipes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    const originalRecipe = recipes.find(recipe => recipe.id === editId);
-    const draft = JSON.parse(sessionStorage.getItem("recipeData"));
+    const recipes = getRecipes();
+    const originalRecipe = recipes.find(recipe => String(recipe.id) === editId);
+    const draft = JSON.parse(sessionStorage.getItem("recipeData") || "null");
 
-    savedRecipe = (draft && draft.id === editId)
+    savedRecipe = draft && String(draft.id) === editId
         ? draft
         : originalRecipe;
 
@@ -30,7 +46,7 @@ if (editId) {
         window.location.href = "admin-recipes.html";
     }
 } else {
-    savedRecipe = JSON.parse(sessionStorage.getItem("recipeData"));
+    savedRecipe = JSON.parse(sessionStorage.getItem("recipeData") || "null");
 }
 
 // Create ingredient row
@@ -72,23 +88,19 @@ function createIngredientRow(name = "", quantity = "") {
     removeBtn.textContent = "Remove";
 
     row.append(ingredientDiv, quantityDiv, removeBtn);
-
     return row;
 }
 
-// Add first ingredient
 function addFirstIngredient() {
     if (ingredientsContainer.children.length === 0) {
         ingredientsContainer.appendChild(createIngredientRow());
     }
 }
 
-// Add another ingredient
 addIngredientBtn.addEventListener("click", function () {
     ingredientsContainer.appendChild(createIngredientRow());
 });
 
-// Remove ingredient
 ingredientsContainer.addEventListener("click", function (e) {
     if (e.target.classList.contains("remove-ingredient-btn")) {
         const rows = ingredientsContainer.querySelectorAll(".ingredient-row");
@@ -101,13 +113,10 @@ ingredientsContainer.addEventListener("click", function (e) {
     }
 });
 
-// Load recipe into form
 function loadRecipe(recipe) {
     if (!recipe) return;
 
-    document.getElementById("recipe-name").value =
-        recipe.name || recipe["recipe-name"] || "";
-
+    document.getElementById("recipe-name").value = recipe.name || "";
     document.getElementById("course").value = recipe.course || "";
     document.getElementById("description").value = recipe.description || "";
     document.getElementById("instructions").value = recipe.instructions || "";
@@ -115,36 +124,22 @@ function loadRecipe(recipe) {
     currentImage = recipe.image || "";
 
     document.getElementById("form-title").textContent = "Edit Recipe";
-
     document.getElementById("image-status").textContent =
         currentImage ? "Current recipe image is saved." : "";
 
     ingredientsContainer.innerHTML = "";
 
     if (Array.isArray(recipe.ingredients)) {
-        recipe.ingredients.forEach(function (ingredient) {
+        recipe.ingredients.forEach(ingredient => {
             ingredientsContainer.appendChild(
                 createIngredientRow(ingredient.name, ingredient.quantity)
             );
         });
-    } else if (recipe["ingredient-1"] !== undefined) {
-        let i = 1;
-
-        while (recipe["ingredient-" + i] !== undefined) {
-            ingredientsContainer.appendChild(
-                createIngredientRow(
-                    recipe["ingredient-" + i],
-                    recipe["quantity-" + i] || ""
-                )
-            );
-            i++;
-        }
     }
 
     addFirstIngredient();
 }
 
-// Read and resize image
 function readImage(file) {
     return new Promise(function (resolve, reject) {
         const reader = new FileReader();
@@ -174,7 +169,6 @@ function readImage(file) {
     });
 }
 
-// Collect recipe data
 function collectRecipeData() {
     const ingredients = [];
     const rows = ingredientsContainer.querySelectorAll(".ingredient-row");
@@ -209,7 +203,6 @@ function collectRecipeData() {
     };
 }
 
-// Submit form
 form.addEventListener("submit", async function (e) {
     e.preventDefault();
 
@@ -235,11 +228,9 @@ form.addEventListener("submit", async function (e) {
     }
 
     sessionStorage.setItem("recipeData", JSON.stringify(data));
-
     window.location.href = "recipe-preview.html";
 });
 
-// Clear form
 form.addEventListener("reset", function () {
     sessionStorage.removeItem("recipeData");
 
@@ -255,7 +246,6 @@ form.addEventListener("reset", function () {
     }, 0);
 });
 
-// Initialize form
 if (savedRecipe) {
     loadRecipe(savedRecipe);
 } else {

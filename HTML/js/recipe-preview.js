@@ -2,29 +2,32 @@
 
 
 
-const STORAGE_KEY = "fullTankRecipes";
+function migrateOldRecipes() {
+    const oldRecipes = JSON.parse(
+        localStorage.getItem("fullTankRecipes") || "[]"
+    );
 
-const data = JSON.parse(sessionStorage.getItem("recipeData"));
+    const currentRecipes = FullTankStorage.getRecipes();
 
-// Return to form if no recipe data exists
+    if (currentRecipes.length === 0 && oldRecipes.length > 0) {
+        FullTankStorage.saveRecipes(oldRecipes);
+    }
+}
+
+const data = JSON.parse(sessionStorage.getItem("recipeData") || "null");
+
 if (!data) {
     alert("No recipe data found.");
     window.location.href = "recipe-form.html";
 } else {
-
-    // Display category
     document.getElementById("preview-course").textContent =
         (data.course || "").toUpperCase();
 
-    // Display name
-    document.getElementById("preview-name").textContent =
-        data.name || "";
+    document.getElementById("preview-name").textContent = data.name || "";
 
-    // Display description
     document.getElementById("preview-description").textContent =
         data.description || "";
 
-    // Display image
     const previewImg = document.getElementById("preview-img");
 
     if (data.image) {
@@ -34,17 +37,12 @@ if (!data) {
         previewImg.style.display = "none";
     }
 
-    // Display ingredients
     const ingredientsList =
         document.getElementById("preview-ingredients");
 
     ingredientsList.innerHTML = "";
 
-    const ingredients = Array.isArray(data.ingredients)
-        ? data.ingredients
-        : [];
-
-    ingredients.forEach(function (ingredient) {
+    (data.ingredients || []).forEach(function (ingredient) {
         const li = document.createElement("li");
 
         const nameSpan = document.createElement("span");
@@ -57,65 +55,58 @@ if (!data) {
         ingredientsList.appendChild(li);
     });
 
-    // Display instructions
     const stepsList =
         document.getElementById("preview-instructions");
 
     stepsList.innerHTML = "";
 
-    (data.instructions || "")
-        .split(/\r?\n/)
-        .forEach(function (line) {
-            line = line.trim();
+    (data.instructions || "").split(/\r?\n/).forEach(function (line) {
+        line = line.trim();
 
-            if (line) {
-                const li = document.createElement("li");
-                li.textContent = line;
-                stepsList.appendChild(li);
-            }
-        });
+        if (line) {
+            const li = document.createElement("li");
+            li.textContent = line;
+            stepsList.appendChild(li);
+        }
+    });
 }
 
-// Edit recipe
-document.querySelector(".edit-recipe-btn")
-    .addEventListener("click", function (e) {
-        e.preventDefault();
+document.querySelector(".edit-recipe-btn").addEventListener("click", function (e) {
+    e.preventDefault();
 
-        if (data && data.id) {
-            window.location.href =
-                "recipe-form.html?edit=" + encodeURIComponent(data.id);
+    if (data && data.id) {
+        window.location.href =
+            "recipe-form.html?edit=" + encodeURIComponent(data.id);
+    } else {
+        window.location.href = "recipe-form.html";
+    }
+});
+
+document.getElementById("confirm-recipe-btn").addEventListener("click", function () {
+    if (!data) return;
+
+    migrateOldRecipes();
+
+    const recipes = FullTankStorage.getRecipes();
+
+    if (data.id) {
+        const index = recipes.findIndex(
+            recipe => String(recipe.id) === String(data.id)
+        );
+
+        if (index !== -1) {
+            recipes[index] = data;
         } else {
-            window.location.href = "recipe-form.html";
-        }
-    });
-
-// Confirm and save recipe
-document.getElementById("confirm-recipe-btn")
-    .addEventListener("click", function () {
-
-        if (!data) return;
-
-        const recipes =
-            JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-
-        if (data.id) {
-            const index = recipes.findIndex(recipe => recipe.id === data.id);
-
-            if (index !== -1) {
-                recipes[index] = data;
-            } else {
-                recipes.push(data);
-            }
-        } else {
-            data.id = Date.now().toString();
             recipes.push(data);
         }
+    } else {
+        data.id = "recipe_" + Date.now();
+        recipes.push(data);
+    }
 
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+    FullTankStorage.saveRecipes(recipes);
+    sessionStorage.removeItem("recipeData");
 
-        sessionStorage.removeItem("recipeData");
-
-        alert("Recipe saved successfully!");
-
-        window.location.href = "admin-recipes.html";
-    });
+    alert("Recipe saved successfully!");
+    window.location.href = "admin-recipes.html";
+});
