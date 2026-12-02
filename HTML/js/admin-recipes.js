@@ -1,95 +1,138 @@
 
-const STORAGE_KEY = "fullTankRecipes";
 
+const dashboard = document.getElementById("dashboard");
 const tableBody = document.getElementById("recipe-table-body");
+const tableWrapper = document.getElementById("table-wrapper");
+const emptyMessage = document.getElementById("empty-message");
+const resultCount = document.getElementById("result-count");
+const statusMessage = document.getElementById("status-message");
+
 const searchInput = document.getElementById("recipe-search");
 const courseFilter = document.getElementById("course-filter");
-const emptyMessage = document.getElementById("empty-message");
+const clearButton = document.getElementById("clear-filters");
 
-// Get saved recipes
-function getSavedRecipes() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-}
+const totalCount = document.getElementById("recipe-count");
+const mainCount = document.getElementById("main-count");
+const dessertCount = document.getElementById("dessert-count");
 
-// Update dashboard statistics
-function updateStatistics() {
-    const recipes = getSavedRecipes();
+const deleteDialog = document.getElementById("delete-dialog");
+const deleteName = document.getElementById("delete-name");
+const deleteFavorites = document.getElementById("delete-favorites");
+const cancelDeleteButton = document.getElementById("cancel-delete");
+const confirmDeleteButton = document.getElementById("confirm-delete");
 
-    // Include existing demo rows
-    const demoRows = tableBody.querySelectorAll(
-        "tr:not([data-custom-recipe='true'])"
+let recipePendingDelete = null;
+
+// Keep compatibility with recipes saved by the older form scripts
+function migrateOldRecipes() {
+    const oldRecipes = JSON.parse(
+        localStorage.getItem("fullTankRecipes") || "[]"
     );
 
-    const demoCount = demoRows.length;
+    const currentRecipes = FullTankStorage.getRecipes();
 
-    const demoMain = [...demoRows].filter(row =>
-        row.dataset.course === "Main Course"
-    ).length;
-
-    const demoDessert = [...demoRows].filter(row =>
-        row.dataset.course === "Dessert"
-    ).length;
-
-    document.getElementById("recipe-count").textContent =
-        demoCount + recipes.length;
-
-    document.getElementById("main-count").textContent =
-        demoMain + recipes.filter(recipe =>
-            recipe.course === "Main Course"
-        ).length;
-
-    document.getElementById("dessert-count").textContent =
-        demoDessert + recipes.filter(recipe =>
-            recipe.course === "Dessert"
-        ).length;
+    if (currentRecipes.length === 0 && oldRecipes.length > 0) {
+        FullTankStorage.saveRecipes(oldRecipes);
+    }
 }
 
-// Create dashboard row
-function createRecipeRow(recipe) {
-    const row = document.createElement("tr");
+function getRecipes() {
+    migrateOldRecipes();
+    return FullTankStorage.getRecipes();
+}
 
-    row.dataset.customRecipe = "true";
-    row.dataset.id = recipe.id;
-    row.dataset.course = recipe.course;
-    row.dataset.name = recipe.name.toLowerCase();
+// Admin access check
+function startPage() {
+    const user = FullTankAuth.requireAuth();
+
+    if (!user) return;
+
+    if (user.role !== "admin") {
+        alert("Access denied. Admins only.");
+        window.location.href = "index.html";
+        return;
+    }
+
+    dashboard.hidden = false;
+
+    render();
+
+    searchInput.addEventListener("input", render);
+    courseFilter.addEventListener("change", render);
+    clearButton.addEventListener("click", clearFilters);
+
+    tableBody.addEventListener("click", handleTableClick);
+    cancelDeleteButton.addEventListener("click", closeDeleteDialog);
+    confirmDeleteButton.addEventListener("click", confirmDelete);
+}
+
+function courseClass(course) {
+    if (course === "Main Course") return "main-course";
+    if (course === "Dessert") return "dessert";
+    return "appetizer";
+}
+
+function updateStats(recipes) {
+    totalCount.textContent = recipes.length;
+
+    mainCount.textContent = recipes.filter(
+        recipe => recipe.course === "Main Course"
+    ).length;
+
+    dessertCount.textContent = recipes.filter(
+        recipe => recipe.course === "Dessert"
+    ).length;
+}
+
+function filterRecipes(recipes) {
+    const search = searchInput.value.trim().toLowerCase();
+    const selectedCourse = courseFilter.value;
+
+    return recipes.filter(function (recipe) {
+        const name = String(recipe.name || "").toLowerCase();
+        const id = String(recipe.id || "").toLowerCase();
+
+        const matchesSearch =
+            !search ||
+            name.includes(search) ||
+            id.includes(search);
+
+        const matchesCourse =
+            selectedCourse === "all" ||
+            recipe.course === selectedCourse;
+
+        return matchesSearch && matchesCourse;
+    });
+}
+
+function buildRow(recipe) {
+    const row = document.createElement("tr");
 
     const nameCell = document.createElement("td");
 
-    const name = document.createElement("div");
-    name.className = "recipe-name";
-    name.textContent = recipe.name;
+    const nameBox = document.createElement("div");
+    nameBox.className = "recipe-name";
+    nameBox.textContent = recipe.name || "";
 
-    const description = document.createElement("div");
-    description.className = "recipe-description";
-    description.textContent = recipe.description || "";
+    const descriptionBox = document.createElement("div");
+    descriptionBox.className = "recipe-description";
+    descriptionBox.textContent = recipe.description || "";
 
-    nameCell.append(name, description);
+    nameCell.append(nameBox, descriptionBox);
 
     const idCell = document.createElement("td");
     idCell.textContent = recipe.id;
 
     const courseCell = document.createElement("td");
-
-    const courseTag = document.createElement("span");
-    courseTag.className = "course-tag";
-
-    if (recipe.course === "Main Course") {
-        courseTag.classList.add("main-course");
-    } else if (recipe.course === "Dessert") {
-        courseTag.classList.add("dessert");
-    } else {
-        courseTag.classList.add("appetizer");
-    }
-
-    courseTag.textContent = recipe.course;
-    courseCell.appendChild(courseTag);
+    const tag = document.createElement("span");
+    tag.className = "course-tag " + courseClass(recipe.course);
+    tag.textContent = recipe.course || "";
+    courseCell.appendChild(tag);
 
     const ingredientsCell = document.createElement("td");
-
-    ingredientsCell.textContent =
-        (recipe.ingredients || [])
-            .map(item => item.name + " (" + item.quantity + ")")
-            .join(", ");
+    ingredientsCell.textContent = (recipe.ingredients || [])
+        .map(item => item.name + " (" + item.quantity + ")")
+        .join(", ");
 
     const actionsCell = document.createElement("td");
     actionsCell.className = "actions";
@@ -103,7 +146,6 @@ function createRecipeRow(recipe) {
     const deleteButton = document.createElement("button");
     deleteButton.className = "action-link delete-button";
     deleteButton.type = "button";
-    deleteButton.dataset.action = "delete";
     deleteButton.dataset.id = recipe.id;
     deleteButton.textContent = "Delete";
 
@@ -120,86 +162,125 @@ function createRecipeRow(recipe) {
     return row;
 }
 
-// Display recipes
-function displayRecipes() {
-    tableBody.querySelectorAll("[data-custom-recipe='true']")
-        .forEach(row => row.remove());
+function render() {
+    const allRecipes = getRecipes();
+    const shownRecipes = filterRecipes(allRecipes);
 
-    const recipes = getSavedRecipes();
+    updateStats(allRecipes);
 
-    recipes.forEach(function (recipe) {
-        tableBody.appendChild(createRecipeRow(recipe));
-    });
+    tableBody.replaceChildren(
+        ...shownRecipes.map(buildRow)
+    );
 
-    updateStatistics();
-    applyFilters();
+    resultCount.textContent =
+        "Showing " + shownRecipes.length + " of " +
+        allRecipes.length + " recipes";
+
+    const noResults = shownRecipes.length === 0;
+
+    emptyMessage.textContent = allRecipes.length === 0
+        ? 'No recipes yet. Click "Add New Recipe" to create the first one.'
+        : "No recipes found. Try another search or course.";
+
+    emptyMessage.hidden = !noResults;
+    tableWrapper.hidden = noResults;
 }
 
-// Search and filter
-function applyFilters() {
-    const search = searchInput.value.trim().toLowerCase();
-    const selectedCourse = courseFilter.value;
-
-    const rows = tableBody.querySelectorAll("tr");
-
-    let visibleCount = 0;
-
-    rows.forEach(function (row) {
-        const name = row.dataset.name ||
-            row.querySelector(".recipe-name")?.textContent.toLowerCase() || "";
-
-        const id = row.dataset.id || "";
-
-        const course = row.dataset.course || "";
-
-        const matchesSearch =
-            !search ||
-            name.includes(search) ||
-            id.toLowerCase().includes(search);
-
-        const matchesCourse =
-            selectedCourse === "all" ||
-            course === selectedCourse;
-
-        const visible = matchesSearch && matchesCourse;
-
-        row.style.display = visible ? "" : "none";
-
-        if (visible) visibleCount++;
-    });
-
-    emptyMessage.hidden = visibleCount !== 0;
+function clearFilters() {
+    searchInput.value = "";
+    courseFilter.value = "all";
+    render();
 }
 
-// Delete recipe
-tableBody.addEventListener("click", function (e) {
-    const button = e.target.closest("[data-action='delete']");
+function showStatus(message, isError = false) {
+    statusMessage.textContent = message;
+    statusMessage.className = isError
+        ? "status-message error"
+        : "status-message success";
+
+    statusMessage.hidden = false;
+}
+
+function handleTableClick(event) {
+    const button = event.target.closest(".delete-button");
 
     if (!button) return;
 
-    const id = button.dataset.id;
+    openDeleteDialog(button.dataset.id);
+}
 
-    if (!confirm("Are you sure you want to delete this recipe?")) {
+function openDeleteDialog(recipeId) {
+    const recipe = getRecipes().find(
+        item => String(item.id) === String(recipeId)
+    );
+
+    if (!recipe) {
+        showStatus("This recipe no longer exists.", true);
+        render();
         return;
     }
 
-    const recipes = getSavedRecipes();
+    recipePendingDelete = recipeId;
 
-    const updatedRecipes = recipes.filter(recipe => recipe.id !== id);
+    deleteName.textContent = '"' + recipe.name + '"';
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedRecipes));
+    const users = FullTankStorage.getUsers();
+    let favoritesCount = 0;
 
-    displayRecipes();
+    users.forEach(function (user) {
+        const favorites = FullTankStorage.getFavorites(user.id);
 
-    alert("Recipe deleted successfully!");
-});
+        if (favorites.some(id => String(id) === String(recipeId))) {
+            favoritesCount++;
+        }
+    });
 
-// Search events
-searchInput.addEventListener("input", applyFilters);
-courseFilter.addEventListener("change", applyFilters);
+    deleteFavorites.textContent = favoritesCount === 0
+        ? "Nobody has saved this recipe to their favorites."
+        : "It is currently in " + favoritesCount +
+          (favoritesCount === 1 ? " user's favorites." : " users' favorites.");
 
-// Initial display
-displayRecipes();
+    deleteDialog.showModal();
+}
 
-// Refresh when returning to dashboard
-window.addEventListener("pageshow", displayRecipes);
+function closeDeleteDialog() {
+    deleteDialog.close();
+    recipePendingDelete = null;
+}
+
+function confirmDelete() {
+    if (recipePendingDelete === null) return;
+
+    const user = FullTankStorage.getCurrentUser();
+
+    if (!user || user.role !== "admin") {
+        showStatus("Only administrators can delete recipes.", true);
+        closeDeleteDialog();
+        return;
+    }
+
+    const recipeId = recipePendingDelete;
+    const recipes = getRecipes();
+
+    const updatedRecipes = recipes.filter(
+        recipe => String(recipe.id) !== String(recipeId)
+    );
+
+    // Remove this recipe from every user's favorites
+    FullTankStorage.getUsers().forEach(function (user) {
+        const favorites = FullTankStorage.getFavorites(user.id);
+
+        if (favorites.some(id => String(id) === String(recipeId))) {
+            FullTankStorage.toggleFavorite(user.id, recipeId);
+        }
+    });
+
+    FullTankStorage.saveRecipes(updatedRecipes);
+
+    closeDeleteDialog();
+
+    showStatus("Recipe deleted successfully!");
+    render();
+}
+
+startPage();
