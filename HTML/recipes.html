@@ -43,7 +43,7 @@
     </header>
 
 
-    <main class="rc-main" id="page-content" hidden>
+    <main class="rc-main">
 
         <!-- Heading -->
         <section class="rc-heading">
@@ -83,9 +83,9 @@
                 <select id="course" name="course">
 
                     <option value="">All courses</option>
-                    <option value="Appetizer">Appetizer</option>
-                    <option value="Main Course">Main Course</option>
-                    <option value="Dessert">Dessert</option>
+                    <option value="appetizer">Appetizer</option>
+                    <option value="main">Main Course</option>
+                    <option value="dessert">Dessert</option>
 
                 </select>
             </div>
@@ -96,8 +96,8 @@
                     Search
                 </button>
 
-                <button type="button" class="rc-btn" id="clear-btn">
-                    Clear
+                <button type="reset" class="rc-btn">
+                    Reset
                 </button>
 
             </div>
@@ -108,15 +108,257 @@
         <!-- Results Count -->
         <div class="rc-results-bar">
 
-            <p class="rc-count" id="rc-count" aria-live="polite">
-                Showing 0 recipes
+            <p class="rc-count" id="rc-count">
+                Showing 6 recipes
             </p>
+
+            <a class="rc-empty-link" href="#no-results">
+                See empty-state example
+            </a>
 
         </div>
 
 
         <!-- Recipe Cards -->
         <section class="rc-grid" id="rc-grid" aria-label="Recipe results">
+
+            <!-- Recipe 1 -->
+            <article class="rc-card">
+
+                <a class="rc-card-img" href="recipe-details.html">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
+                        alt="Fresh Greek salad in a bowl"
+                    >
+
+                </a>
+
+                <div class="rc-card-body">
+
+                    <p class="rc-course">Appetizer</p>
+
+                    <h2>Fresh Greek Salad</h2>
+
+                    <p class="rc-rating">
+                        <span>★★★★★</span> 412 Reviews
+                    </p>
+
+                    <div class="rc-card-actions">
+
+                        <a class="rc-btn" href="recipe-details.html">
+                            View Details
+                        </a>
+
+                        <button type="button" class="rc-fav"
+                            aria-label="Add Fresh Greek Salad to favorites">
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Recipe 2 -->
+            <article class="rc-card">
+
+                <a class="rc-card-img" href="recipe-details.html">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=700"
+                        alt="Creamy garlic pasta"
+                    >
+
+                </a>
+
+                <div class="rc-card-body">
+
+                    <p class="rc-course">Main Course</p>
+
+                    <h2>Creamy Garlic Parmesan Pasta</h2>
+
+                    <p class="rc-rating">
+                        <span>★★★★★</span> 634 Reviews
+                    </p>
+
+                    <div class="rc-card-actions">
+
+                        <a class="rc-btn" href="recipe-details.html">
+                            View Details
+                        </a>
+
+                        <button type="button" class="rc-fav is-active"
+                            aria-label="Remove Creamy Garlic Parmesan Pasta from favorites">
+                            ♥
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Recipe 3 -->
+            <article class="rc-card">
+
+                <a class="rc-card-img" href="recipe-details.html">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700"
+                        alt="Grilled beef steak"
+                    >
+
+                </a>
+
+                <div class="rc-card-body">
+
+                    <p class="rc-course">Main Course</p>
+
+                    <h2>Classic Beef Stroganoff</h2>
+
+                    <p class="rc-rating">
+                        <span>★★★★★</span> 745 Reviews
+                    </p>
+
+                    <div class="rc-card-actions">
+
+                        <a class="rc-btn" href="recipe-details.html">
+                            View Details
+                        </a>
+
+                        <button type="button" class="rc-fav">
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Recipe 4 -->
+            <article class="rc-card">
+
+                <a class="rc-card-img" href="recipe-details.html">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=700"
+                        alt="Honey glazed salmon"
+                    >
+
+                </a>
+
+                <div class="rc-card-body">
+
+                    <p class="rc-course">Main Course</p>
+
+                    <h2>Honey Glazed Salmon</h2>
+
+                    <p class="rc-rating">
+                        <span>★★★★★</span> 347 Reviews
+                    </p>
+
+                    <div class="rc-card-actions">
+
+                        <a class="rc-btn" href="recipe-details.html">
+                            View Details
+                        </a>
+
+                        <button type="button" class="rc-fav">
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Recipe 5 -->
+            <article class="rc-card">
+
+                <a class="rc-card-img" href="recipe-details.html">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700"
+                        alt="Chocolate cake slice"
+                    >
+
+                </a>
+
+                <div class="rc-card-body">
+
+                    <p class="rc-course">Dessert</p>
+
+                    <h2>Rich Chocolate Cake</h2>
+
+                    <p class="rc-rating">
+                        <span>★★★★★</span> 528 Reviews
+                    </p>
+
+                    <div class="rc-card-actions">
+
+                        <a class="rc-btn" href="recipe-details.html">
+                            View Details
+                        </a>
+
+                        <button type="button" class="rc-fav">
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- Recipe 6 -->
+            <article class="rc-card">
+
+                <a class="rc-card-img" href="recipe-details.html">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=700"
+                        alt="Stack of fluffy pancakes"
+                    >
+
+                </a>
+
+                <div class="rc-card-body">
+
+                    <p class="rc-course">Dessert</p>
+
+                    <h2>Fluffy Berry Pancakes</h2>
+
+                    <p class="rc-rating">
+                        <span>★★★★★</span> 289 Reviews
+                    </p>
+
+                    <div class="rc-card-actions">
+
+                        <a class="rc-btn" href="recipe-details.html">
+                            View Details
+                        </a>
+
+                        <button type="button" class="rc-fav">
+                            ♡
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- JavaScript adds saved recipes here -->
+
         </section>
 
 
@@ -125,14 +367,14 @@
 
             <h2>No recipes found</h2>
 
-            <p id="empty-text">
+            <p>
                 We could not find any recipe matching your search.
                 Try a different name, ingredient, or course.
             </p>
 
-            <button type="button" class="rc-btn rc-btn-lime" id="empty-clear">
+            <a class="rc-btn rc-btn-lime" href="recipes.html">
                 Clear filters
-            </button>
+            </a>
 
         </section>
 
@@ -149,8 +391,6 @@
 
     <!-- JavaScript -->
     <script src="js/storage.js"></script>
-    <script src="js/auth.js"></script>
-    <script src="js/nav.js"></script>
     <script src="js/recipes.js"></script>
 
 </body>
