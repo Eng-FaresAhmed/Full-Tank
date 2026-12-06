@@ -83,8 +83,7 @@ if (user) {
     pageContent.hidden = false;
 
     const id = new URLSearchParams(window.location.search).get("id");
-    const recipe = id === null ? null : FullTankStorage.getById("recipes", id);
-
+    const recipe = id === null ? null : FullTankStorage.getRecipes().find(r => String(r.id) === String(id)) || null;
     if (!recipe) {
         showNotFound();
     } else {

@@ -14,6 +14,22 @@ function getSavedRecipes() {
     return FullTankStorage.getRecipes();
 }
 
+// Favorites helpers
+function getFavoriteIds() {
+    const user = FullTankStorage.getCurrentUser();
+    return user ? FullTankStorage.getFavorites(user.id).map(String) : [];
+}
+
+function setFavButton(button, isFav, name) {
+    button.textContent = isFav ? "♥" : "♡";
+    button.classList.toggle("is-active", isFav);
+    button.setAttribute(
+        "aria-label",
+        (isFav ? "Remove " : "Add ") + name + (isFav ? " from favorites" : " to favorites")
+    );
+}
+
+
 // Create recipe card
 function createRecipeCard(recipe) {
     const article = document.createElement("article");
@@ -58,8 +74,13 @@ function createRecipeCard(recipe) {
     detailsLink.href = "recipe-details.html?id=" + encodeURIComponent(recipe.id);
     detailsLink.textContent = "View Details";
 
-    actions.appendChild(detailsLink);
+    const favButton = document.createElement("button");
+    favButton.type = "button";
+    favButton.className = "rc-fav";
+    favButton.dataset.recipeId = recipe.id;
+    setFavButton(favButton, getFavoriteIds().includes(String(recipe.id)), recipe.name);
 
+actions.append(detailsLink, favButton);
     body.append(category, title, description, actions);
     article.append(imageLink, body);
 
@@ -152,6 +173,23 @@ searchForm.addEventListener("reset", function () {
 nameInput.addEventListener("input", applyFilters);
 ingredientInput.addEventListener("input", applyFilters);
 courseInput.addEventListener("change", applyFilters);
+
+
+// Add / remove favorite
+grid.addEventListener("click", function (event) {
+    const button = event.target.closest(".rc-fav");
+    if (!button) return;
+
+    const user = FullTankStorage.getCurrentUser();
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const isFav = FullTankStorage.toggleFavorite(user.id, button.dataset.recipeId);
+    const title = button.closest(".rc-card").querySelector("h2").textContent;
+    setFavButton(button, isFav, title);
+});
 
 // Initial display
 displayRecipes();

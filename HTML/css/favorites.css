@@ -175,3 +175,11 @@ body {
     margin-top: auto;
     background-color: #073D2B;
 }
+
+
+.favorite-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
