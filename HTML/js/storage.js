@@ -1,5 +1,4 @@
-/* Shared storage layer for FullTank.
-   User and recipe records are stored in localStorage; the active login uses sessionStorage. */
+/*User and recipe records are stored in localStorage; the active login uses sessionStorage.*/
 const FullTankStorage = (() => {
     const PREFIX = "recipeFinder_";
     const TABLE_KEYS = {
@@ -9,8 +8,7 @@ const FullTankStorage = (() => {
     };
     const SESSION_KEY = PREFIX + "session";
 
-    // These are the four dishes that were already shown on the Phase 1 homepage.
-    // They are kept as starter records so the homepage keeps its original content and design.
+
     const STARTER_RECIPES = [
         {
             id: 1, name: "Creamy Garlic Pasta", course: "Italian",

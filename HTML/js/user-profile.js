@@ -1,5 +1,4 @@
-/* My Profile page: profile details, password change and favorites count.
-   Uses FullTankStorage (storage.js) and FullTankAuth (auth.js). */
+
    
 (function () {
   "use strict";
