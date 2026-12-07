@@ -191,7 +191,26 @@ grid.addEventListener("click", function (event) {
     setFavButton(button, isFav, title);
 });
 
+// Read filters from the URL (?course=... and ?search=...)
+function applyUrlFilters() {
+    const params = new URLSearchParams(window.location.search);
+    const search = params.get("search");
+    const course = params.get("course");
+
+    if (search) nameInput.value = search;
+
+    if (course) {
+        const wanted = course.trim().toLowerCase();
+        const option = Array.from(courseInput.options).find(function (opt) {
+            return opt.value.toLowerCase() === wanted ||
+                opt.textContent.trim().toLowerCase() === wanted;
+        });
+        if (option) courseInput.value = option.value;
+    }
+}
+
 // Initial display
+applyUrlFilters();
 displayRecipes();
 
 // Update when returning to page

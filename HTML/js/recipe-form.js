@@ -120,6 +120,9 @@ function loadRecipe(recipe) {
     document.getElementById("course").value = recipe.course || "";
     document.getElementById("description").value = recipe.description || "";
     document.getElementById("instructions").value = recipe.instructions || "";
+    const idInput = document.getElementById("recipe-id");
+    idInput.value = recipe.id ?? "";
+    idInput.readOnly = Boolean(editId);
 
     currentImage = recipe.image || "";
 
@@ -169,6 +172,35 @@ function readImage(file) {
     });
 }
 
+// Decide the recipe ID: locked when editing, typed by the admin, or next number
+function resolveRecipeId() {
+    if (editId) return savedRecipe.id;
+
+    const typed = document.getElementById("recipe-id").value.trim();
+    const recipes = getRecipes();
+
+    if (!typed) {
+        const maxNumber = recipes.reduce(function (max, recipe) {
+            return /^\d+$/.test(String(recipe.id))
+                ? Math.max(max, Number(recipe.id))
+                : max;
+        }, 0);
+        return maxNumber + 1;
+    }
+
+    if (!/^[A-Za-z0-9_-]+$/.test(typed)) {
+        alert("ID can only contain letters, numbers, - and _.");
+        return undefined;
+    }
+
+    if (recipes.some(recipe => String(recipe.id).toLowerCase() === typed.toLowerCase())) {
+        alert("This ID is already used by another recipe.");
+        return undefined;
+    }
+
+    return /^\d+$/.test(typed) ? Number(typed) : typed;
+}
+
 function collectRecipeData() {
     const ingredients = [];
     const rows = ingredientsContainer.querySelectorAll(".ingredient-row");
@@ -191,9 +223,11 @@ function collectRecipeData() {
         alert("Please add at least one ingredient.");
         return null;
     }
+    const id = resolveRecipeId();
+    if (id === undefined) return null;
 
     return {
-        id: savedRecipe?.id || null,
+        id: id,
         name: document.getElementById("recipe-name").value.trim(),
         course: document.getElementById("course").value,
         description: document.getElementById("description").value.trim(),
@@ -243,6 +277,7 @@ form.addEventListener("reset", function () {
 
         document.getElementById("image-status").textContent = "";
         document.getElementById("form-title").textContent = "Add a New Recipe";
+        document.getElementById("recipe-id").readOnly = false;
     }, 0);
 });
 

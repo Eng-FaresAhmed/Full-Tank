@@ -11,19 +11,28 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin-recipes.css">
 
-    
     <script src="js/storage.js" defer></script>
     <script src="js/auth.js" defer></script>
     <script src="js/nav.js" defer></script>
     <script src="js/admin-recipes.js" defer></script>
-    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
     
-    <header class="navbar" id="navbar"></header>
+<header class="navbar" id="navbar">
 
+    <a href="index.html" class="logo">
+        Full<span>Tank</span>
+    </a>
+
+    <nav>
+        <ul class="nav-links"></ul>
+    </nav>
+
+    <div class="nav-buttons"></div>
+
+</header>
     <!-- Dashboard -->
     <!-- Hidden until the admin guard passes -->
     <main class="admin-container" id="dashboard" hidden>
@@ -109,6 +118,9 @@
 
                         <option value="all">All Courses</option>
                         <option value="Appetizer">Appetizer</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Drink">Drink</option>
                         <option value="Main Course">Main Course</option>
                         <option value="Dessert">Dessert</option>
 
@@ -222,6 +234,6 @@
         <p>© 2026 FullTank — Admin Dashboard</p>
 
     </footer>
-
+    
 </body>
 </html>

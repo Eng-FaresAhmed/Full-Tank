@@ -72,6 +72,8 @@ function courseClass(course) {
     return "appetizer";
 }
 
+const EXTRA_COURSES = ["Appetizer", "Breakfast", "Lunch", "Drink"];
+
 function updateStats(recipes) {
     totalCount.textContent = recipes.length;
 
@@ -82,6 +84,27 @@ function updateStats(recipes) {
     dessertCount.textContent = recipes.filter(
         recipe => recipe.course === "Dessert"
     ).length;
+
+    const statsBox = document.querySelector(".dashboard-stats");
+    statsBox.querySelectorAll(".extra-stat").forEach(card => card.remove());
+
+    EXTRA_COURSES.forEach(function (course) {
+        const count = recipes.filter(recipe => recipe.course === course).length;
+        if (count === 0) return;
+
+        const card = document.createElement("div");
+        card.className = "stat-card extra-stat";
+
+        const label = document.createElement("span");
+        label.className = "stat-label";
+        label.textContent = course;
+
+        const number = document.createElement("strong");
+        number.textContent = count;
+
+        card.append(label, number);
+        statsBox.appendChild(card);
+    });
 }
 
 function filterRecipes(recipes) {

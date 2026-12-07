@@ -73,18 +73,25 @@
 
                 </div>
 
+            <div class="form-group">
+                <label for="recipe-id">Recipe ID (optional)</label>
+                <input type="text" id="recipe-id" name="recipe-id"
+                 placeholder="Leave empty to generate automatically">
+                <small>Letters, numbers, - and _ only. It cannot be changed later.</small>
+            </div>
                 <!-- Recipe Category -->
                 <div class="form-group">
 
                     <label for="course">Recipe Category *</label>
 
                     <select id="course" name="course" required>
-
                         <option value="">Select a category</option>
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
                         <option value="Appetizer">Appetizer</option>
                         <option value="Main Course">Main Course</option>
                         <option value="Dessert">Dessert</option>
-
+                        <option value="Drink">Drink</option>
                     </select>
 
                 </div>
