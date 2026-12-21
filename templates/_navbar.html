@@ -1,0 +1,42 @@
+<header class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        Full<span>Tank</span>
+    </a>
+
+    <nav aria-label="Main navigation">
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            {% if user.is_authenticated and user.role == 'user' %}
+            <li><a href="{% url 'recipe_list' %}">Recipes</a></li>
+            {% endif %}
+            {% if not user.is_authenticated or user.role == 'user' %}
+            <li><a href="{% url 'home' %}#categories">Categories</a></li>
+            {% endif %}
+            <li><a href="{% url 'home' %}#about">About</a></li>
+            <li><a href="{% url 'home' %}#contact">Contact</a></li>
+            {% if user.is_authenticated %}
+                {% if user.role == 'admin' %}
+                <li><a href="{% url 'manage_recipes' %}">Manage Recipes</a></li>
+                {% else %}
+                <li><a href="{% url 'profile' %}">My Profile</a></li>
+                <li><a href="{% url 'favorites' %}">My Favorites</a></li>
+                {% endif %}
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="nav-buttons">
+        {% if user.is_authenticated %}
+            <span class="nav-user-name">{{ user.username }}</span>
+            <form method="post" action="{% url 'logout' %}" class="logout-form">
+                {% csrf_token %}
+                <button type="submit" class="login-btn">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" class="login-btn">Login</a>
+            <a href="{% url 'signup' %}" class="signup-btn">Sign Up</a>
+        {% endif %}
+    </div>
+
+</header>
