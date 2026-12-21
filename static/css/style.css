@@ -1,0 +1,499 @@
+
+/* General Settings */
+
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #073D2B;
+    font-family: Arial, sans-serif;
+    color: white;
+
+    scroll-behavior: smooth; 
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; 
+}
+/* Navbar */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+}
+
+.logo {
+    color: white;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #D5F15B;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    color: #C5D4CA;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #D5F15B;
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+}
+
+.login-btn {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+.signup-btn {
+    background-color: #D5F15B;
+    color: #073D2B;
+    padding: 11px 22px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* Hero Section */
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero-small-title {
+    color: #D5F15B;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 55px;
+    font-weight: normal;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: #C5D4CA;
+    margin-bottom: 30px;
+}
+
+
+/* Search Box */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    width: 650px;
+    max-width: 90%;
+    margin: 0 auto 35px auto;
+    padding: 7px;
+    background-color: white;
+    border-radius: 30px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 20px;
+    border: none;
+    outline: none;
+}
+
+.search-box button {
+    background-color: #D5F15B;
+    color: #073D2B;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover,
+.signup-btn:hover {
+    background-color: #C2DF42;
+}
+
+
+/* Categories */
+
+hero-categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.hero-categories a {
+    color: #D5F15B;
+    text-decoration: none;
+    border: 1.5px solid #D5F15B;
+    background-color: rgba(213, 241, 91, 0.08);
+    border-radius: 30px;
+    padding: 12px 22px;
+    margin: 6px;
+    font-size: 15px;
+    font-weight: 650;
+    transition: all 0.3s ease;
+}
+
+.hero-categories a:hover {
+    background-color: #D5F15B;
+    color: #073D2B;
+}
+
+/* Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 20px 0;
+    }
+
+    .hero {
+        padding: 60px 15px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box button {
+        padding: 12px 15px;
+    }
+}
+
+
+
+
+
+
+/* Featured Recipes */
+
+.featured {
+    padding: 50px 6%;
+    background-color: #10543B;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title p {
+    color: #D5F15B;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.section-title span {
+    color: #C5D4CA;
+    font-size: 14px;
+}
+
+
+/* Recipe Cards */
+
+.recipe-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.recipe-card {
+    background-color: #073D2B;
+    width: 250px;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.recipe-info {
+    padding: 18px;
+}
+
+.recipe-category {
+    color: #D5F15B;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.recipe-info h3 {
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.recipe-info > p:not(.recipe-category) {
+    color: #C5D4CA;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+.recipe-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    font-size: 12px;
+    color: #D5F15B;
+}
+
+.recipe-btn {
+    display: block;
+    text-align: center;
+    background-color: #D5F15B;
+    color: #073D2B;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.recipe-btn:hover {
+    background-color: #C2DF42;
+}
+
+
+/* View All Button */
+
+.view-all {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.view-all a {
+    color: #D5F15B;
+    text-decoration: none;
+    border: 1px solid #D5F15B;
+    padding: 12px 25px;
+    border-radius: 25px;
+}
+
+.view-all a:hover {
+    background-color: #D5F15B;
+    color: #073D2B;
+}
+
+
+/* Mobile Cards */
+
+@media screen and (max-width: 600px) {
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .recipe-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+}
+
+
+/* About */
+
+.about-section {
+    padding: 80px 6%;
+    text-align: center;
+    background-color: #073D2B;
+    border-top: 1px solid rgba(197, 212, 202, 0.15);
+}
+
+.about-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.section-label {
+    color: #D5F15B;
+    font-size: 16px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.about-container h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    color: #ffffff;
+    margin-bottom: 18px;
+}
+
+.about-container p:not(.section-label) {
+    color: #C5D4CA;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* Contact */
+
+#contact {
+    background-color: #073D2B;
+    text-align: center;
+    padding: 50px 6% 30px;
+    border-top: 1px solid rgba(197, 212, 202, 0.15);
+}
+
+#contact h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+#contact p {
+    color: #C5D4CA;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+#contact p:last-child {
+    margin-top: 28px;
+    font-size: 12px;
+    color: #91A99B;
+}
+
+@media screen and (max-width: 600px) {
+    .about-section {
+        padding: 55px 6%;
+    }
+
+    .about-container h2 {
+        font-size: 30px;
+    }
+
+    #contact h3 {
+        font-size: 26px;
+    }
+}
+
+/* Phase 2: homepage empty state and signed-in navbar label */
+.home-empty-state {
+    text-align: center;
+    color: #C5D4CA;
+    padding: 24px 12px;
+}
+.home-empty-state[hidden] {
+    display: none;
+}
+.nav-user-name {
+    color: #D5F15B;
+    margin-right: 18px;
+    font-size: 14px;
+}
+
+/* Phase 3: Logout button (a POST form inside the navbar) */
+.logout-form {
+    display: inline;
+    margin: 0;
+}
+
+.logout-form .login-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin-right: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.logout-form .login-btn:hover {
+    color: #D5F15B;
+}
+
+/* Phase 3: Django messages (success, error, ...) */
+.messages {
+    padding: 0 6%;
+    margin-top: 10px;
+}
+
+.message {
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #ffffff;
+    background-color: rgba(197, 212, 202, 0.12);
+    border: 1px solid rgba(197, 212, 202, 0.3);
+}
+
+.message.success {
+    color: #D5F15B;
+    background-color: rgba(213, 241, 91, 0.1);
+    border-color: #D5F15B;
+}
+
+.message.error {
+    color: #FFB4B4;
+    background-color: rgba(255, 99, 99, 0.12);
+    border-color: #FF8A8A;
+}
+
+/* Phase 3: form errors rendered by Django next to each field */
+.errorlist {
+    list-style: none;
+    color: #FFB4B4;
+    font-size: 13px;
+    margin-top: 4px;
+}

@@ -1,0 +1,185 @@
+/* Favorites Page */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Page Header */
+.favorites-hero {
+    padding: 40px 20px 30px;
+}
+
+.favorites-hero h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+/* Favorite Recipes Section */
+.favorites-section {
+    flex: 1;
+    min-height: 420px;
+    padding: 55px 6%;
+}
+
+/* Recipes Container */
+.favorites-container {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+/* Recipe Card */
+.favorites-section .recipe-card {
+    background-color: #073D2B;
+    width: 360px;
+    max-width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.favorites-section .recipe-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Recipe Image */
+.favorites-section .recipe-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+/* Recipe Information */
+.favorites-section .recipe-info {
+    padding: 22px;
+}
+
+/* Recipe Category */
+.favorites-section .recipe-category {
+    color: #D5F15B;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Recipe Title */
+.favorites-section .recipe-info h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+/* Recipe Description */
+.favorites-section .recipe-info > p:not(.recipe-category) {
+    color: #C5D4CA;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 42px;
+}
+
+/* Recipe Details */
+.favorites-section .recipe-details {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0;
+    font-size: 12px;
+    color: #D5F15B;
+}
+
+/* View Recipe Button */
+.favorites-section .recipe-btn {
+    display: block;
+    text-align: center;
+    background-color: #D5F15B;
+    color: #073D2B;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.favorites-section .recipe-btn:hover {
+    background-color: #C2DF42;
+}
+
+.favorites-section .recipe-btn:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+/**/
+.empty-favorites {
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.empty-favorites h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: normal;
+    margin: 12px 0;
+}
+
+.empty-favorites p:not(.recipe-category) {
+    color: #C5D4CA;
+    margin-bottom: 20px;
+}
+
+.empty-favorites .recipe-btn {
+    display: inline-block;
+    padding: 12px 28px;
+}
+
+/* Contact Footer */
+#contact {
+    margin-top: auto;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 600px) {
+    .favorites-hero {
+        padding: 35px 15px 25px;
+    }
+
+    .favorites-hero h1 {
+        font-size: 32px;
+    }
+
+    .favorites-section {
+        min-height: 350px;
+        padding: 35px 6%;
+    }
+
+    .favorites-section .recipe-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .favorites-section .recipe-card img {
+        height: 210px;
+    }
+
+    .favorites-section .recipe-info {
+        padding: 18px;
+    }
+}
+#contact {
+    margin-top: auto;
+    background-color: #073D2B;
+}
+
+
+.favorite-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
