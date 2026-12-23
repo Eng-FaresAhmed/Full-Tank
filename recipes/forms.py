@@ -106,3 +106,30 @@ IngredientFormSet = inlineformset_factory(
     validate_min=True,
     can_delete=True,
 )
+
+
+
+
+
+class RecipeSearchForm(forms.Form):
+    name = forms.CharField(
+        required=False,
+        max_length=60,
+        label="Recipe name",
+        widget=forms.TextInput(attrs={
+            "placeholder": "Search by recipe name",
+        }),
+    )
+    ingredient = forms.CharField(
+        required=False,
+        max_length=40,
+        label="Ingredient",
+        widget=forms.TextInput(attrs={
+            "placeholder": "Search by ingredient",
+        }),
+    )
+    course = forms.ChoiceField(
+        required=False,
+        label="Course",
+        choices=[("", "All courses"), *Recipe.Course.choices],
+    )
