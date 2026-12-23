@@ -1,0 +1,161 @@
+
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("recipe-form");
+
+    if (!form) return;
+
+    // Ingredients elements
+    const ingredientsContainer = document.getElementById("ingredients-container");
+    const addIngredientBtn = document.getElementById("add-ingredient-btn");
+
+    // Get TOTAL_FORMS dynamically (Django formset prefix may differ)
+    const totalForms = form.querySelector('input[name$="-TOTAL_FORMS"]');
+
+    // Empty form template
+    const emptyFormTemplate = document.getElementById("ingredient-empty-form");
+    
+    // Recipe name validation elements
+    const recipeNameInput = document.getElementById("id_name");
+    const checkUrl = form.dataset.checkUrl;
+    const excludeId = form.dataset.excludeId || "";
+
+    // ---------------------------------
+    // 1. Add a new ingredient row
+    // ---------------------------------
+    if (addIngredientBtn && ingredientsContainer && totalForms && emptyFormTemplate) {
+        addIngredientBtn.addEventListener("click", function () {
+            const formIndex = parseInt(totalForms.value, 10);
+
+            const newFormHTML = emptyFormTemplate.innerHTML.replace(
+                /__prefix__/g,
+                formIndex
+            );
+
+            ingredientsContainer.insertAdjacentHTML("beforeend", newFormHTML);
+
+            totalForms.value = formIndex + 1;
+
+            updateRemoveButtons();
+        });
+    }
+
+    // ---------------------------------
+    // 2. Remove an ingredient row
+    // ---------------------------------
+    if (ingredientsContainer) {
+        ingredientsContainer.addEventListener("click", function (event) {
+            const removeBtn = event.target.closest(".remove-ingredient-btn");
+
+            if (!removeBtn) return;
+
+            const row = removeBtn.closest(".ingredient-row");
+
+            if (!row) return;
+
+            const visibleRows = ingredientsContainer.querySelectorAll(
+                ".ingredient-row:not(.deleted)"
+            );
+
+            // Keep at least one ingredient
+            if (visibleRows.length <= 1) return;
+
+            // Mark the row for deletion in Django formset
+            const deleteCheckbox = row.querySelector(
+                'input[name$="-DELETE"]'
+            );
+
+            if (deleteCheckbox) {
+                deleteCheckbox.checked = true;
+            }
+
+            row.classList.add("deleted");
+            row.style.display = "none";
+
+            updateRemoveButtons();
+        });
+    }
+
+    // ---------------------------------
+    // 3. Update remove buttons
+    // ---------------------------------
+    function updateRemoveButtons() {
+        if (!ingredientsContainer) return;
+
+        const visibleRows = ingredientsContainer.querySelectorAll(
+            ".ingredient-row:not(.deleted)"
+        );
+
+        visibleRows.forEach(function (row) {
+            const removeBtn = row.querySelector(".remove-ingredient-btn");
+
+            if (removeBtn) {
+                removeBtn.disabled = visibleRows.length <= 1;
+            }
+        });
+    }
+
+    // ---------------------------------
+    // 4. Check if recipe name already exists
+    // ---------------------------------
+    async function checkRecipeName() {
+        if (!recipeNameInput || !checkUrl) return;
+
+        const name = recipeNameInput.value.trim();
+
+        recipeNameInput.setCustomValidity("");
+
+        if (!name) return;
+
+        try {
+            const params = new URLSearchParams({
+                name: name,
+                exclude_id: excludeId
+            });
+
+            const response = await fetch(`${checkUrl}?${params.toString()}`);
+
+            if (!response.ok) {
+                throw new Error("Could not check recipe name.");
+            }
+
+            const data = await response.json();
+
+            if (data.taken) {
+                recipeNameInput.setCustomValidity(
+                    "This recipe name already exists. Please choose another name."
+                );
+            }
+
+        } catch (error) {
+            console.error("Recipe name check failed:", error);
+        }
+    }
+
+    // Check name when leaving the input
+    if (recipeNameInput) {
+        recipeNameInput.addEventListener("blur", checkRecipeName);
+
+        // Clear old error when user changes the name
+        recipeNameInput.addEventListener("input", function () {
+            recipeNameInput.setCustomValidity("");
+        });
+    }
+
+    // ---------------------------------
+    // 5. Validate before submitting
+    // ---------------------------------
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        await checkRecipeName();
+
+        if (!form.reportValidity()) {
+            return;
+        }
+
+        form.submit();
+    });
+
+    // Initial setup
+    updateRemoveButtons();
+});

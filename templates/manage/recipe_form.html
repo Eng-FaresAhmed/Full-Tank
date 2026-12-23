@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FullTank | {{ page_title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/recipe-form.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="recipe-form-section">
+
+    <div class="form-container">
+
+        <!-- Heading -->
+        <div class="form-heading">
+            <p class="form-small-title">FULLTANK ADMIN</p>
+
+            <h1>
+                {% if recipe %}
+                    Edit Recipe
+                {% else %}
+                    Add a New Recipe
+                {% endif %}
+            </h1>
+
+            <p>
+                Add your recipe details and ingredients.
+                Share your creation with the FullTank community.
+            </p>
+        </div>
+
+
+        <!-- Recipe Form -->
+        <form
+            id="recipe-form"
+            method="POST"
+            data-check-url="{% url 'check_recipe_name' %}"
+            data-exclude-id="{{ recipe.pk|default:'' }}"
+            novalidate
+        >
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <!-- Recipe Name -->
+            <div class="form-group">
+
+                <label for="{{ form.name.id_for_label }}">
+                    Recipe Name *
+                </label>
+
+                {{ form.name }}
+
+                {{ form.name.errors }}
+
+                <small id="recipe-name-error"></small>
+
+            </div>
+
+
+            <!-- Course -->
+            <div class="form-group">
+
+                <label for="{{ form.course.id_for_label }}">
+                    Recipe Category *
+                </label>
+
+                {{ form.course }}
+
+                {{ form.course.errors }}
+
+            </div>
+
+
+            <!-- Ingredients -->
+            <div class="ingredients-section">
+
+                <div class="ingredients-heading">
+
+                    <h2>Ingredients</h2>
+
+                    <p>
+                        Add all ingredients with their quantities.
+                        At least one ingredient is required.
+                    </p>
+
+                </div>
+
+                {{ ingredient_formset.management_form }}
+
+                {{ ingredient_formset.non_form_errors }}
+
+                <div id="ingredients-container">
+
+                    {% for ingredient_form in ingredient_formset %}
+
+                    <div class="ingredient-row">
+
+                        {% for hidden in ingredient_form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+
+                        <div class="ingredient-input">
+
+                            <label>
+                                Ingredient Name *
+                            </label>
+
+                            {{ ingredient_form.name }}
+
+                            {{ ingredient_form.name.errors }}
+
+                        </div>
+
+                        <div class="quantity-input">
+
+                            <label>
+                                Quantity *
+                            </label>
+
+                            {{ ingredient_form.quantity }}
+
+                            {{ ingredient_form.quantity.errors }}
+
+                        </div>
+
+                        <div class="ingredient-delete">
+
+                            {{ ingredient_form.DELETE }}
+
+                            <label>
+                                Delete
+                            </label>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="remove-ingredient-btn"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Empty Form Template -->
+                <template id="ingredient-empty-form">
+
+                    <div class="ingredient-row">
+
+                        {% for hidden in ingredient_formset.empty_form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+
+                        <div class="ingredient-input">
+
+                            <label>
+                                Ingredient Name *
+                            </label>
+
+                            {{ ingredient_formset.empty_form.name }}
+
+                        </div>
+
+                        <div class="quantity-input">
+
+                            <label>
+                                Quantity *
+                            </label>
+
+                            {{ ingredient_formset.empty_form.quantity }}
+
+                        </div>
+
+                        <div class="ingredient-delete">
+
+                            {{ ingredient_formset.empty_form.DELETE }}
+
+                            <label>
+                                Delete
+                            </label>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            class="remove-ingredient-btn"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+                </template>
+
+
+                <button
+                    type="button"
+                    class="add-ingredient-btn"
+                    id="add-ingredient-btn"
+                >
+                    + Add Another Ingredient
+                </button>
+
+            </div>
+
+
+            <!-- Description -->
+            <div class="form-group">
+
+                <label for="{{ form.description.id_for_label }}">
+                    Recipe Description *
+                </label>
+
+                {{ form.description }}
+
+                {{ form.description.errors }}
+
+            </div>
+
+
+            <!-- Instructions -->
+            <div class="form-group">
+
+                <label for="{{ form.instructions.id_for_label }}">
+                    Cooking Instructions *
+                </label>
+
+                {{ form.instructions }}
+
+                {{ form.instructions.errors }}
+
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="form-buttons">
+
+                <a
+                    href="{% url 'manage_recipes' %}"
+                    class="cancel-btn"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="reset"
+                    class="reset-btn"
+                >
+                    Clear Form
+                </button>
+
+                <button
+                    type="submit"
+                    class="preview-btn"
+                >
+                    {% if recipe %}
+                        Save Changes
+                    {% else %}
+                        Add Recipe
+                    {% endif %}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script src="{% static 'js/recipe-form.js' %}" defer></script>
+{% endblock %}

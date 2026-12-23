@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}FullTank | Manage Recipes{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admin-recipes.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<main class="admin-container">
+
+    <!-- Page Heading -->
+    <section class="page-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Recipe Dashboard</h1>
+            <p class="subtitle">
+                View and manage the recipes available on FullTank.
+            </p>
+        </div>
+
+        <a class="add-button" href="{% url 'recipe_create' %}">
+            + Add New Recipe
+        </a>
+    </section>
+
+    <!-- Dashboard Statistics -->
+    <section class="dashboard-stats">
+        <div class="stat-card">
+            <span class="stat-label">Total Recipes</span>
+            <strong>{{ recipes.count }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Main Courses</span>
+            <strong>{{ main_course_count }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Desserts</span>
+            <strong>{{ dessert_count }}</strong>
+        </div>
+    </section>
+
+    <!-- Recipes Panel -->
+    <section class="recipes-panel">
+
+        <div class="panel-heading">
+            <h2>All Recipes</h2>
+            <p>Manage all recipes available in the catalogue.</p>
+        </div>
+
+        <p class="result-count">
+            Total recipes: {{ recipes.count }}
+        </p>
+
+        <div class="table-wrapper">
+
+            <table class="recipes-table">
+
+                <thead>
+                    <tr>
+                        <th>Recipe</th>
+                        <th>Recipe ID</th>
+                        <th>Course</th>
+                        <th>Ingredients</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for recipe in recipes %}
+
+                    <tr>
+                        <td>
+                            <span class="recipe-name">
+                                {{ recipe.name }}
+                            </span>
+
+                            <p class="recipe-description">
+                                {{ recipe.description|truncatewords:12 }}
+                            </p>
+                        </td>
+
+                        <td>{{ recipe.id }}</td>
+
+                        <td>
+                            <span class="course-tag">
+                                {{ recipe.get_course_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ recipe.ingredients.count }}
+                        </td>
+
+                        <td class="actions">
+
+                            <a
+                                href="{% url 'recipe_edit' recipe.pk %}"
+                                class="action-link edit-link"
+                            >
+                                Edit
+                            </a>
+
+                            <details>
+    <summary class="delete-btn">Delete</summary>
+
+    <div class="delete-confirmation">
+        <p>
+            Are you sure you want to delete this recipe?
+        </p>
+
+        <p class="warning">
+            Warning: This will permanently delete the recipe,
+            all its ingredients, and all favorites saved by users.
+            This action cannot be undone.
+        </p>
+
+        <form method="POST"
+              action="{% url 'recipe_delete' recipe.pk %}">
+            {% csrf_token %}
+
+            <button type="submit">
+                Confirm Delete
+            </button>
+        </form>
+    </div>
+</details>
+
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="5">
+                            <p class="empty-message">
+                                No recipes found. Add your first recipe!
+                            </p>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="admin-footer">
+    <p>© 2026 FullTank — Admin Dashboard</p>
+</footer>
+
+{% endblock %}
