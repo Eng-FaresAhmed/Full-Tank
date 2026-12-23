@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ recipe.name }} | FullTank{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/recipes.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="rc-main">
+
+    <a class="rc-back" href="{% url 'recipe_list' %}">&larr; Back to Recipes</a>
+
+    <article class="rc-details rc-details-single">
+        <div class="rc-details-info">
+            <header>
+                <p class="rc-course">{{ recipe.get_course_display }}</p>
+                <h1>{{ recipe.name }}</h1>
+                <p class="rc-intro">{{ recipe.description }}</p>
+            </header>
+
+            <section class="rc-panel">
+                <h2>Ingredients</h2>
+                <table class="rc-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Ingredient</th>
+                            <th scope="col">Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for ingredient in recipe.ingredients.all %}
+                        <tr>
+                            <td>{{ ingredient.name }}</td>
+                            <td>{{ ingredient.quantity }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="2">No ingredients listed.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="rc-panel">
+                <h2>Instructions</h2>
+                <ol class="rc-steps">
+                    {% for step in steps %}
+                    <li>{{ step }}</li>
+                    {% endfor %}
+                </ol>
+            </section>
+
+            <section class="rc-panel">
+                <h2>Favorites</h2>
+                <div class="rc-fav-state{% if is_favorite %} rc-fav-saved{% endif %}">
+                    {% if is_favorite %}
+                    <p>✓ Saved to your favorites</p>
+                    {% else %}
+                    <p>Not in your favorites yet</p>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'favorite_toggle' recipe.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'recipe_detail' recipe.pk %}">
+                        {% if is_favorite %}
+                        <button type="submit" class="rc-btn">
+                            ♥ Remove from Favorites
+                        </button>
+                        {% else %}
+                        <button type="submit" class="rc-btn rc-btn-lime">
+                            ♡ Add to Favorites
+                        </button>
+                        {% endif %}
+                    </form>
+                </div>
+            </section>
+        </div>
+    </article>
+
+</main>
+
+<footer class="rc-footer">
+    <p>&copy; 2026 FullTank. IS231 Web Technology Project.</p>
+</footer>
+{% endblock %}

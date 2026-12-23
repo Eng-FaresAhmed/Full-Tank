@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Recipes | FullTank{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/recipes.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="rc-main">
+
+    <section class="rc-heading">
+        <h1>Find Your Next Favorite Recipe</h1>
+        <p>Search by recipe name, ingredient, or course.</p>
+    </section>
+
+    <form class="rc-search" method="get" action="{% url 'recipe_list' %}">
+        <div class="rc-field">
+            <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+            {{ form.name }}
+            {{ form.name.errors }}
+        </div>
+
+        <div class="rc-field">
+            <label for="{{ form.ingredient.id_for_label }}">{{ form.ingredient.label }}</label>
+            {{ form.ingredient }}
+            {{ form.ingredient.errors }}
+        </div>
+
+        <div class="rc-field">
+            <label for="{{ form.course.id_for_label }}">{{ form.course.label }}</label>
+            {{ form.course }}
+            {{ form.course.errors }}
+        </div>
+
+        <div class="rc-actions">
+            <button type="submit" class="rc-btn rc-btn-lime">Search</button>
+            <a class="rc-btn" href="{% url 'recipe_list' %}">Clear</a>
+        </div>
+    </form>
+
+    <div class="rc-results-bar">
+        <p class="rc-count">
+            Showing {{ recipe_count }} recipe{{ recipe_count|pluralize }}
+        </p>
+        {% if request.GET %}
+        <a class="rc-empty-link" href="{% url 'recipe_list' %}">Clear filters</a>
+        {% endif %}
+    </div>
+
+    {% if recipes %}
+    <section class="rc-grid" aria-label="Recipe results">
+        {% for recipe in recipes %}
+        <article class="rc-card rc-card-box">
+            <div class="rc-card-body">
+                <p class="rc-course">{{ recipe.get_course_display }}</p>
+                <h2>{{ recipe.name }}</h2>
+                <p class="rc-rating">{{ recipe.description|truncatewords:20 }}</p>
+                <p class="rc-meta">
+                    {{ recipe.ingredients.count }} ingredient{{ recipe.ingredients.count|pluralize }}
+                </p>
+
+                <div class="rc-card-actions">
+                    <a class="rc-btn" href="{% url 'recipe_detail' recipe.pk %}">
+                        View Details
+                    </a>
+
+                    <form method="post" action="{% url 'favorite_toggle' recipe.pk %}" class="rc-fav-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        {% if recipe.id in favorite_ids %}
+                        <button
+                            type="submit"
+                            class="rc-fav is-active"
+                            aria-label="Remove {{ recipe.name }} from favorites"
+                            title="Remove from favorites"
+                        >♥</button>
+                        {% else %}
+                        <button
+                            type="submit"
+                            class="rc-fav"
+                            aria-label="Add {{ recipe.name }} to favorites"
+                            title="Add to favorites"
+                        >♡</button>
+                        {% endif %}
+                    </form>
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+    {% else %}
+    <section class="rc-empty rc-empty-visible">
+        <h2>No recipes found</h2>
+        <p>
+            We could not find any recipe matching your search.
+            Try a different name, ingredient, or course.
+        </p>
+        <a class="rc-btn rc-btn-lime" href="{% url 'recipe_list' %}">
+            Clear filters
+        </a>
+    </section>
+    {% endif %}
+
+</main>
+
+<footer class="rc-footer">
+    <p>&copy; 2026 FullTank. IS231 Web Technology Project.</p>
+</footer>
+{% endblock %}
