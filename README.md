@@ -3,6 +3,10 @@
 **Course:** IS231 Web Technology
 **Project:** Project 1 — Recipe Finder
 
+<img width="843" height="1169" alt="image" src="https://github.com/user-attachments/assets/ab2751e0-da78-413c-80fb-35bec3401466" />
+
+
+
 Full Tank is a recipe website built with Django and SQLite. Visitors can
 browse the home page, registered users can search recipes and save favorites,
 and administrators can manage the recipe catalog. All data is stored in the
