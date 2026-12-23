@@ -183,3 +183,30 @@ body {
     flex-wrap: wrap;
     margin-top: 12px;
 }
+
+
+
+/* Phase 3: Remove button POST form */
+.favorite-actions > a,
+.favorite-actions > .favorite-remove-form {
+    flex: 1;
+    margin: 0;
+}
+
+.favorite-remove-form .recipe-btn {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.favorite-remove-form .remove-fav-btn {
+    background-color: transparent;
+    color: #D5F15B;
+    border: 1px solid #D5F15B;
+}
+
+.favorite-remove-form .remove-fav-btn:hover {
+    background-color: #D5F15B;
+    color: #073D2B;
+}
