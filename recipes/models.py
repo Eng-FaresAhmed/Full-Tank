@@ -18,6 +18,10 @@ class Recipe(models.Model):
     )
     course = models.CharField(max_length=20, choices=Course.choices)
     description = models.TextField(validators=[MinLengthValidator(20)])
+    image_url = models.URLField(
+    blank=True,
+    null=True,
+)
     instructions = models.TextField(validators=[MinLengthValidator(20)])
     created_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,

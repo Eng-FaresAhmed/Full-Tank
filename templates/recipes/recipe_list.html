@@ -53,6 +53,20 @@
     <section class="rc-grid" aria-label="Recipe results">
         {% for recipe in recipes %}
         <article class="rc-card rc-card-box">
+
+                <div class="rc-card-image-wrapper">
+                    {% if recipe.image_url %}
+                        <img
+                            src="{{ recipe.image_url }}"
+                            alt="{{ recipe.name }}"
+                            class="rc-card-image"
+                        >
+                    {% else %}
+                        <div class="rc-card-placeholder">
+                            <span>{{ recipe.get_course_display }}</span>
+                        </div>
+                    {% endif %}
+                </div>
             <div class="rc-card-body">
                 <p class="rc-course">{{ recipe.get_course_display }}</p>
                 <h2>{{ recipe.name }}</h2>

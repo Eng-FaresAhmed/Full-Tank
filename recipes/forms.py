@@ -1,4 +1,3 @@
-
 from django import forms
 from django.core.exceptions import ValidationError
 from django.forms import inlineformset_factory, BaseInlineFormSet
@@ -15,6 +14,7 @@ class RecipeForm(forms.ModelForm):
             "course",
             "description",
             "instructions",
+            "image_url",
         ]
 
         widgets = {
@@ -39,6 +39,10 @@ class RecipeForm(forms.ModelForm):
                 "placeholder": "Write recipe instructions",
                 "rows": 5,
                 "required": True,
+            }),
+
+            "image_url": forms.URLInput(attrs={
+                "placeholder": "Paste recipe image URL",
             }),
         }
 
@@ -108,9 +112,6 @@ IngredientFormSet = inlineformset_factory(
 )
 
 
-
-
-
 class RecipeSearchForm(forms.Form):
     name = forms.CharField(
         required=False,
@@ -120,6 +121,7 @@ class RecipeSearchForm(forms.Form):
             "placeholder": "Search by recipe name",
         }),
     )
+
     ingredient = forms.CharField(
         required=False,
         max_length=40,
@@ -128,6 +130,7 @@ class RecipeSearchForm(forms.Form):
             "placeholder": "Search by ingredient",
         }),
     )
+
     course = forms.ChoiceField(
         required=False,
         label="Course",

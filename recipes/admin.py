@@ -15,6 +15,15 @@ class RecipeAdmin(admin.ModelAdmin):
     search_fields = ("name",)
     inlines = [IngredientInline]
 
+    fields = (
+        "name",
+        "course",
+        "description",
+        "instructions",
+        "image_url",
+        "created_by",
+    )
+
 
 @admin.register(Ingredient)
 class IngredientAdmin(admin.ModelAdmin):

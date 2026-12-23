@@ -1,12 +1,14 @@
 from django.contrib import messages
-from django.contrib.auth import logout
+from django.contrib.auth import logout, update_session_auth_hash
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth.views import LoginView
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
-from .forms import LoginForm, SignUpForm
+from .forms import LoginForm, ProfileForm, SignUpForm
 from .models import User
 from .utils import home_url_name
 
@@ -23,6 +25,7 @@ def signup(request):
             return redirect("login")
     else:
         form = SignUpForm()
+
     return render(request, "accounts/signup.html", {"form": form})
 
 
@@ -58,6 +61,49 @@ def check_email(request):
     return JsonResponse({"taken": taken})
 
 
-# Temporary view: the profile page is not one of the eight pages of the project.
+@login_required
 def profile(request):
-    return HttpResponse("Profile page (coming soon)")
+    if request.method == "POST":
+
+        if request.POST.get("action") == "change_password":
+            password_form = PasswordChangeForm(
+                request.user,
+                request.POST
+            )
+
+            if password_form.is_valid():
+                user = password_form.save()
+
+                update_session_auth_hash(request, user)
+
+                messages.success(
+                    request,
+                    "Your password has been changed successfully."
+                )
+                return redirect("profile")
+
+            form = ProfileForm(instance=request.user)
+
+        else:
+            form = ProfileForm(request.POST, instance=request.user)
+            password_form = PasswordChangeForm(request.user)
+
+            if form.is_valid():
+                form.save()
+                messages.success(
+                    request,
+                    "Your profile has been updated successfully."
+                )
+                return redirect("profile")
+
+    else:
+        form = ProfileForm(instance=request.user)
+        password_form = PasswordChangeForm(request.user)
+
+    context = {
+        "form": form,
+        "password_form": password_form,
+        "favorite_count": request.user.favorites.count(),
+    }
+
+    return render(request, "accounts/profile.html", context)
