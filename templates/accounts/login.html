@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login | FullTank{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/sign.css' %}">
+{% endblock %}
+
+{% block content %}
+<main>
+    <section class="login-section">
+        <div class="login-box">
+            <p class="login-small-title">WELCOME BACK</p>
+            <h1>Login to FullTank</h1>
+            <p class="login-description">Welcome back! Discover more delicious recipes.</p>
+
+            <form id="login-form" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+                {% endfor %}
+
+                <button type="submit" class="login-submit-btn">Login</button>
+            </form>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="{% url 'signup' %}">Sign Up</a>
+            </p>
+        </div>
+    </section>
+</main>
+{% endblock %}
