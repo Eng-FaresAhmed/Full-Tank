@@ -28,9 +28,20 @@
 
     <!-- Dashboard Statistics -->
     <section class="dashboard-stats">
+
         <div class="stat-card">
             <span class="stat-label">Total Recipes</span>
-            <strong>{{ recipes.count }}</strong>
+            <strong>{{ total_count }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Breakfast</span>
+            <strong>{{ breakfast_count }}</strong>
+        </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Appetizers</span>
+            <strong>{{ appetizer_count }}</strong>
         </div>
 
         <div class="stat-card">
@@ -42,6 +53,12 @@
             <span class="stat-label">Desserts</span>
             <strong>{{ dessert_count }}</strong>
         </div>
+
+        <div class="stat-card">
+            <span class="stat-label">Drinks</span>
+            <strong>{{ drink_count }}</strong>
+        </div>
+
     </section>
 
     <!-- Recipes Panel -->
@@ -53,7 +70,7 @@
         </div>
 
         <p class="result-count">
-            Total recipes: {{ recipes.count }}
+            Total recipes: {{ total_count }}
         </p>
 
         <div class="table-wrapper">
@@ -107,29 +124,29 @@
                             </a>
 
                             <details>
-    <summary class="delete-btn">Delete</summary>
+                                <summary class="delete-btn">Delete</summary>
 
-    <div class="delete-confirmation">
-        <p>
-            Are you sure you want to delete this recipe?
-        </p>
+                                <div class="delete-confirmation">
+                                    <p>
+                                        Are you sure you want to delete this recipe?
+                                    </p>
 
-        <p class="warning">
-            Warning: This will permanently delete the recipe,
-            all its ingredients, and all favorites saved by users.
-            This action cannot be undone.
-        </p>
+                                    <p class="warning">
+                                        Warning: This will permanently delete the recipe,
+                                        all its ingredients, and all favorites saved by users.
+                                        This action cannot be undone.
+                                    </p>
 
-        <form method="POST"
-              action="{% url 'recipe_delete' recipe.pk %}">
-            {% csrf_token %}
+                                    <form method="POST"
+                                          action="{% url 'recipe_delete' recipe.pk %}">
+                                        {% csrf_token %}
 
-            <button type="submit">
-                Confirm Delete
-            </button>
-        </form>
-    </div>
-</details>
+                                        <button type="submit">
+                                            Confirm Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </details>
 
                         </td>
                     </tr>

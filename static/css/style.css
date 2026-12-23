@@ -1,14 +1,9 @@
-
 /* General Settings */
-
 
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
 
 * {
     font-family: 'Poppins', sans-serif;
-}
-
-* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -18,14 +13,14 @@ body {
     background-color: #073D2B;
     font-family: Arial, sans-serif;
     color: white;
-
-    scroll-behavior: smooth; 
+    scroll-behavior: smooth;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 80px; 
+    scroll-padding-top: 80px;
 }
+
 /* Navbar */
 
 .navbar {
@@ -85,7 +80,6 @@ html {
     font-weight: bold;
 }
 
-
 /* Hero Section */
 
 .hero {
@@ -113,7 +107,6 @@ html {
     color: #C5D4CA;
     margin-bottom: 30px;
 }
-
 
 /* Search Box */
 
@@ -151,10 +144,9 @@ html {
     background-color: #C2DF42;
 }
 
-
 /* Categories */
 
-hero-categories {
+.hero-categories {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -179,7 +171,7 @@ hero-categories {
     color: #073D2B;
 }
 
-/* Responsive Design */
+/* Responsive Hero */
 
 @media screen and (max-width: 600px) {
 
@@ -205,11 +197,6 @@ hero-categories {
         padding: 12px 15px;
     }
 }
-
-
-
-
-
 
 /* Featured Recipes */
 
@@ -240,12 +227,12 @@ hero-categories {
     font-size: 14px;
 }
 
-
 /* Recipe Cards */
 
 .recipe-container {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     flex-wrap: wrap;
     gap: 25px;
 }
@@ -255,16 +242,52 @@ hero-categories {
     width: 250px;
     border-radius: 15px;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 }
 
-.recipe-card img {
+/* Featured Recipe Images */
+
+.featured-image {
     width: 100%;
-    height: 180px;
-    object-fit: cover;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: linear-gradient(135deg, #10543B, #073D2B);
 }
+
+.featured-recipe-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.recipe-card:hover .featured-recipe-image {
+    transform: scale(1.06);
+}
+
+.featured-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #10543B, #073D2B);
+    color: #D5F15B;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Recipe Information */
 
 .recipe-info {
     padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 }
 
 .recipe-category {
@@ -293,6 +316,8 @@ hero-categories {
     color: #D5F15B;
 }
 
+/* Recipe Button */
+
 .recipe-btn {
     display: block;
     text-align: center;
@@ -303,12 +328,12 @@ hero-categories {
     border-radius: 20px;
     font-weight: bold;
     font-size: 13px;
+    margin-top: auto;
 }
 
 .recipe-btn:hover {
     background-color: #C2DF42;
 }
-
 
 /* View All Button */
 
@@ -330,7 +355,6 @@ hero-categories {
     color: #073D2B;
 }
 
-
 /* Mobile Cards */
 
 @media screen and (max-width: 600px) {
@@ -343,9 +367,7 @@ hero-categories {
         width: 100%;
         max-width: 350px;
     }
-
 }
-
 
 /* About */
 
@@ -383,7 +405,6 @@ hero-categories {
     line-height: 1.8;
 }
 
-
 /* Contact */
 
 #contact {
@@ -415,6 +436,7 @@ hero-categories {
 }
 
 @media screen and (max-width: 600px) {
+
     .about-section {
         padding: 55px 6%;
     }
@@ -428,22 +450,26 @@ hero-categories {
     }
 }
 
-/* Phase 2: homepage empty state and signed-in navbar label */
+/* Phase 2: Homepage Empty State and Navbar Label */
+
 .home-empty-state {
     text-align: center;
     color: #C5D4CA;
     padding: 24px 12px;
 }
+
 .home-empty-state[hidden] {
     display: none;
 }
+
 .nav-user-name {
     color: #D5F15B;
     margin-right: 18px;
     font-size: 14px;
 }
 
-/* Phase 3: Logout button (a POST form inside the navbar) */
+/* Phase 3: Logout Button */
+
 .logout-form {
     display: inline;
     margin: 0;
@@ -462,7 +488,8 @@ hero-categories {
     color: #D5F15B;
 }
 
-/* Phase 3: Django messages (success, error, ...) */
+/* Phase 3: Django Messages */
+
 .messages {
     padding: 0 6%;
     margin-top: 10px;
@@ -490,7 +517,8 @@ hero-categories {
     border-color: #FF8A8A;
 }
 
-/* Phase 3: form errors rendered by Django next to each field */
+/* Phase 3: Form Errors */
+
 .errorlist {
     list-style: none;
     color: #FFB4B4;

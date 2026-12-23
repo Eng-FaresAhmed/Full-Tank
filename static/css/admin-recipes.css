@@ -12,7 +12,8 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Navbar (built by nav.js) - dark bar so the white logo is readable */
+/* Navbar */
+
 .navbar {
     background: #073D2B;
 }
@@ -60,6 +61,8 @@ body {
 .admin-nav a.active {
     color: #D5F15B;
 }
+
+/* Main Container */
 
 .admin-container {
     max-width: 1200px;
@@ -111,14 +114,20 @@ h1 {
     background: #c4e642;
 }
 
+/* Dashboard Statistics */
+
 .dashboard-stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .stat-card {
+    min-height: 110px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: #ffffff;
     padding: 20px 22px;
     border: 1px solid #e5ebe5;
@@ -136,6 +145,8 @@ h1 {
     color: #073D2B;
     font-size: 29px;
 }
+
+/* Recipes Panel */
 
 .recipes-panel {
     padding: 25px;
@@ -156,6 +167,8 @@ h1 {
     color: #65766d;
     font-size: 14px;
 }
+
+/* Filters */
 
 .filters {
     display: flex;
@@ -197,6 +210,8 @@ h1 {
     outline: 2px solid #b9d66b;
     border-color: #10543B;
 }
+
+/* Recipes Table */
 
 .table-wrapper {
     width: 100%;
@@ -240,6 +255,8 @@ h1 {
     font-size: 12px;
 }
 
+/* Course Tags */
+
 .course-tag {
     display: inline-block;
     padding: 6px 9px;
@@ -262,6 +279,8 @@ h1 {
     background: #f9e6ec;
     color: #99475e;
 }
+
+/* Table Actions */
 
 .actions {
     white-space: nowrap;
@@ -290,12 +309,16 @@ h1 {
     text-decoration: underline;
 }
 
+/* Empty State */
+
 .empty-message {
     padding: 25px 10px;
     color: #65766d;
     text-align: center;
     font-size: 14px;
 }
+
+/* Footer */
 
 .admin-footer {
     padding: 20px;
@@ -309,7 +332,8 @@ h1 {
     margin: 0;
 }
 
-/* Clear filters button, result count and status message */
+/* Clear Filters and Result Count */
+
 .clear-button {
     min-height: 42px;
     padding: 10px 16px;
@@ -332,6 +356,8 @@ h1 {
     font-size: 13px;
 }
 
+/* Status Messages */
+
 .status-message {
     margin: 0 0 14px;
     padding: 11px 14px;
@@ -349,8 +375,8 @@ h1 {
     color: #8f2f2f;
 }
 
-/* Delete confirmation dialog.
-   style.css resets every margin to 0, so margin: auto is needed to center it. */
+/* Delete Confirmation Dialog */
+
 .delete-dialog {
     margin: auto;
     width: 90%;
@@ -420,7 +446,10 @@ h1 {
     background: #962f2f;
 }
 
+/* Responsive Layout */
+
 @media (max-width: 760px) {
+
     .header-content,
     .page-heading {
         align-items: flex-start;
@@ -432,19 +461,16 @@ h1 {
     }
 
     .dashboard-stats {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .filters {
         flex-direction: column;
+        align-items: stretch;
     }
 
     .filter-box {
         width: 100%;
-    }
-
-    .filters {
-        align-items: stretch;
     }
 
     .recipes-panel {
@@ -456,6 +482,16 @@ h1 {
     }
 }
 
+/* Small Mobile Screens */
+
+@media (max-width: 480px) {
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Page Layout */
 
 body {
     min-height: 100vh;

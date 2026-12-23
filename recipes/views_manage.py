@@ -1,9 +1,8 @@
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import JsonResponse
-from django.views.decorators.http import require_http_methods, require_GET
-from django.db.models.functions import Lower
+from django.views.decorators.http import require_http_methods, require_GET, require_POST
+from django.db.models import Count, Q
 
 from accounts.decorators import role_required
 from .models import Recipe
@@ -15,14 +14,18 @@ from .forms import RecipeForm, IngredientFormSet
 def manage_recipes(request):
     recipes = Recipe.objects.all().order_by("name")
 
+    stats = Recipe.objects.aggregate(
+        total_count=Count("id"),
+        breakfast_count=Count("id", filter=Q(course="Breakfast")),
+        appetizer_count=Count("id", filter=Q(course="Appetizer")),
+        main_course_count=Count("id", filter=Q(course="Main Course")),
+        dessert_count=Count("id", filter=Q(course="Dessert")),
+        drink_count=Count("id", filter=Q(course="Drink")),
+    )
+
     return render(request, "manage/manage_recipes.html", {
         "recipes": recipes,
-        "main_course_count": recipes.filter(
-            course="Main Course"
-        ).count(),
-        "dessert_count": recipes.filter(
-            course="Dessert"
-        ).count(),
+        **stats,
     })
 
 
@@ -98,11 +101,10 @@ def recipe_edit(request, pk):
 
 
 # 4. Delete a recipe
-from django.views.decorators.http import require_POST
-
 @role_required("admin")
 @require_POST
 def recipe_delete(request, pk):
+
     recipe = get_object_or_404(Recipe, pk=pk)
 
     recipe_name = recipe.name
