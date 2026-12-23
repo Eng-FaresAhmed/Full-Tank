@@ -13,5 +13,22 @@ class User(AbstractUser):
         default=Role.USER,
     )
 
+    # Profile fields
+    bio = models.TextField(blank=True)
+
+    preferred_course = models.CharField(
+        max_length=20,
+        blank=True,
+        choices=[
+            ("Breakfast", "Breakfast"),
+            ("Appetizer", "Appetizer"),
+            ("Main Course", "Main Course"),
+            ("Dessert", "Dessert"),
+            ("Drink", "Drink"),
+        ],
+    )
+
+    email_updates = models.BooleanField(default=True)
+
     def __str__(self):
         return self.username

@@ -225,7 +225,22 @@
                 {{ form.description.errors }}
 
             </div>
+            <!-- Recipe Image URL -->
+            <div class="form-group">
 
+                <label for="{{ form.image_url.id_for_label }}">
+                    Recipe Image URL
+                </label>
+
+                {{ form.image_url }}
+
+                {{ form.image_url.errors }}
+
+                <small>
+                    Paste a direct link to your recipe image.
+                </small>
+
+            </div>
 
             <!-- Instructions -->
             <div class="form-group">

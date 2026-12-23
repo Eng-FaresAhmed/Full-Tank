@@ -100,3 +100,47 @@ class LoginForm(AuthenticationForm):
         self.fields["password"].widget.attrs.update({
             "placeholder": "Enter your password",
         })
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = [
+            "first_name",
+            "last_name",
+            "username",
+            "email",
+            "bio",
+            "preferred_course",
+            "email_updates",
+        ]
+
+        widgets = {
+            "first_name": forms.TextInput(attrs={"placeholder": "First Name"}),
+            "last_name": forms.TextInput(attrs={"placeholder": "Last Name"}),
+            "username": forms.TextInput(attrs={"placeholder": "Username"}),
+            "email": forms.EmailInput(attrs={"placeholder": "Email Address"}),
+            "bio": forms.Textarea(attrs={
+                "rows": 4,
+                "placeholder": "Tell us about your cooking interests...",
+            }),
+        }
+
+    def clean_username(self):
+        username = self.cleaned_data["username"]
+
+        if User.objects.filter(
+            username__iexact=username
+        ).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("This username is already taken.")
+
+        return username
+
+    def clean_email(self):
+        email = self.cleaned_data["email"]
+
+        if User.objects.filter(
+            email__iexact=email
+        ).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("This email is already registered.")
+
+        return email

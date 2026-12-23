@@ -18,6 +18,13 @@
                 <p class="rc-course">{{ recipe.get_course_display }}</p>
                 <h1>{{ recipe.name }}</h1>
                 <p class="rc-intro">{{ recipe.description }}</p>
+                {% if recipe.image_url %}
+                    <img
+                        src="{{ recipe.image_url }}"
+                        alt="{{ recipe.name }}"
+                        class="rc-detail-image"
+                    >
+                {% endif %}
             </header>
 
             <section class="rc-panel">
