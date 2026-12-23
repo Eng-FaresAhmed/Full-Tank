@@ -47,7 +47,22 @@
     <div class="recipe-container">
         {% for recipe in featured %}
         <div class="recipe-card">
-            <div class="recipe-info">
+
+    <div class="featured-image">
+        {% if recipe.image_url %}
+            <img
+                src="{{ recipe.image_url }}"
+                alt="{{ recipe.name }}"
+                class="featured-recipe-image"
+            >
+        {% else %}
+            <div class="featured-placeholder">
+                <span>{{ recipe.get_course_display }}</span>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="recipe-info">
                 <p class="recipe-category">{{ recipe.course|upper }}</p>
                 <h3>{{ recipe.name }}</h3>
                 <p>{{ recipe.description|truncatewords:18 }}</p>

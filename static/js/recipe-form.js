@@ -1,8 +1,10 @@
-
 document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("recipe-form");
 
     if (!form) return;
+
+    // Stop the browser from restoring old checkbox states after a refresh
+    form.setAttribute("autocomplete", "off");
 
     // Ingredients elements
     const ingredientsContainer = document.getElementById("ingredients-container");
@@ -13,14 +15,60 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Empty form template
     const emptyFormTemplate = document.getElementById("ingredient-empty-form");
-    
+
     // Recipe name validation elements
     const recipeNameInput = document.getElementById("id_name");
     const checkUrl = form.dataset.checkUrl;
     const excludeId = form.dataset.excludeId || "";
 
     // ---------------------------------
-    // 1. Add a new ingredient row
+    // Helper: mark an ingredient row as deleted
+    // ---------------------------------
+    function markRowDeleted(row) {
+        const deleteCheckbox = row.querySelector('input[name$="-DELETE"]');
+
+        // Tell the Django formset to ignore this row
+        if (deleteCheckbox) {
+            deleteCheckbox.checked = true;
+        }
+
+        // A hidden row must not block the submit: the browser cannot show
+        // a validation message on a field the user cannot see.
+        row.querySelectorAll("input, select, textarea").forEach(function (field) {
+            if (field !== deleteCheckbox) {
+                field.required = false;
+            }
+        });
+
+        row.classList.add("deleted");
+        row.style.display = "none";
+    }
+
+    // ---------------------------------
+    // 1. Initial state of the rows
+    // ---------------------------------
+    function setupInitialRows() {
+        if (!ingredientsContainer) return;
+
+        ingredientsContainer
+            .querySelectorAll(".ingredient-row")
+            .forEach(function (row) {
+                const deleteCheckbox = row.querySelector('input[name$="-DELETE"]');
+
+                if (!deleteCheckbox) return;
+
+                // Undo any state the browser restored on its own,
+                // and keep only what the server rendered.
+                deleteCheckbox.checked = deleteCheckbox.defaultChecked;
+
+                if (deleteCheckbox.defaultChecked) {
+                    markRowDeleted(row);
+                }
+            });
+    }
+
+    // ---------------------------------
+    // 2. Add a new ingredient row
     // ---------------------------------
     if (addIngredientBtn && ingredientsContainer && totalForms && emptyFormTemplate) {
         addIngredientBtn.addEventListener("click", function () {
@@ -35,12 +83,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
             totalForms.value = formIndex + 1;
 
+            // Put the cursor in the new row
+            const rows = ingredientsContainer.querySelectorAll(".ingredient-row");
+            const newRow = rows[rows.length - 1];
+            const firstField = newRow && newRow.querySelector(
+                "input:not([type=hidden]):not([type=checkbox])"
+            );
+
+            if (firstField) {
+                firstField.focus();
+            }
+
             updateRemoveButtons();
         });
     }
 
     // ---------------------------------
-    // 2. Remove an ingredient row
+    // 3. Remove an ingredient row
     // ---------------------------------
     if (ingredientsContainer) {
         ingredientsContainer.addEventListener("click", function (event) {
@@ -59,24 +118,14 @@ document.addEventListener("DOMContentLoaded", function () {
             // Keep at least one ingredient
             if (visibleRows.length <= 1) return;
 
-            // Mark the row for deletion in Django formset
-            const deleteCheckbox = row.querySelector(
-                'input[name$="-DELETE"]'
-            );
-
-            if (deleteCheckbox) {
-                deleteCheckbox.checked = true;
-            }
-
-            row.classList.add("deleted");
-            row.style.display = "none";
+            markRowDeleted(row);
 
             updateRemoveButtons();
         });
     }
 
     // ---------------------------------
-    // 3. Update remove buttons
+    // 4. Update remove buttons
     // ---------------------------------
     function updateRemoveButtons() {
         if (!ingredientsContainer) return;
@@ -95,7 +144,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ---------------------------------
-    // 4. Check if recipe name already exists
+    // 5. Check if recipe name already exists
     // ---------------------------------
     async function checkRecipeName() {
         if (!recipeNameInput || !checkUrl) return;
@@ -142,7 +191,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // ---------------------------------
-    // 5. Validate before submitting
+    // 6. Validate before submitting
     // ---------------------------------
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
@@ -157,5 +206,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     // Initial setup
+    setupInitialRows();
     updateRemoveButtons();
 });
