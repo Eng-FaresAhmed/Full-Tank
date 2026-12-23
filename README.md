@@ -1,7 +1,6 @@
 # Full Tank — Recipe Finder
 
 **Course:** IS231 Web Technology
-**Phase:** 3
 **Project:** Project 1 — Recipe Finder
 
 Full Tank is a recipe website built with Django and SQLite. Visitors can
@@ -11,17 +10,13 @@ database and accessed through the Django ORM.
 
 ## Team
 
-<!-- Fill in before submission -->
-
 | Name | Student ID | Role |
 | --- | --- | --- |
-| TODO | TODO | Person 1 — Django base, models, home page |
-| TODO | TODO | Person 2 — Accounts and authentication |
-| TODO | TODO | Person 3 — User pages |
-| TODO | TODO | Person 4 — Admin pages |
+| Mohamed Saber | 20240503 | Person 1 — Django base, models, Proccesing |
+| Fares Ahmed   | 20240408 | Person 2 — home page ,Accounts  authentication |
+| Demiana Nabil | 20242117 | Person 3 — User pages |
+| Ayat Ali      | 20242060 | Person 4 — Admin pages |
 
-Group number: TODO
-TA name: TODO
 
 ## Project History
 
