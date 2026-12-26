@@ -104,6 +104,20 @@
         </article>
         {% endfor %}
     </section>
+
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="rc-pagination" aria-label="Recipe pages">
+        {% if page_obj.has_previous %}
+        <a class="rc-btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        <span class="rc-page-info">
+            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+        </span>
+        {% if page_obj.has_next %}
+        <a class="rc-btn" href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+        {% endif %}
+    </nav>
+    {% endif %}
     {% else %}
     <section class="rc-empty rc-empty-visible">
         <h2>No recipes found</h2>

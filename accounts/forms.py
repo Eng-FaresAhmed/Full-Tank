@@ -86,6 +86,11 @@ class SignUpForm(UserCreationForm):
 
 
 class LoginForm(AuthenticationForm):
+    remember_me = forms.BooleanField(
+        label="Remember me",
+        required=False,
+    )
+
     error_messages = {
         **AuthenticationForm.error_messages,
         "invalid_login": "Invalid username or password.",

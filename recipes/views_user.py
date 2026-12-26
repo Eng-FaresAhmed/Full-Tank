@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_GET, require_POST
@@ -37,6 +38,13 @@ def recipe_list(request):
     else:
         recipes = Recipe.objects.none()
 
+    paginator = Paginator(recipes, 6)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    # Keep the search filters when moving between pages.
+    query_params = request.GET.copy()
+    query_params.pop("page", None)
+
     favorite_ids = set(
         Favorite.objects.filter(user=request.user).values_list(
             "recipe_id", flat=True
@@ -45,8 +53,10 @@ def recipe_list(request):
 
     return render(request, "recipes/recipe_list.html", {
         "form": form,
-        "recipes": recipes,
-        "recipe_count": recipes.count(),
+        "recipes": page_obj,
+        "page_obj": page_obj,
+        "query_string": query_params.urlencode(),
+        "recipe_count": paginator.count,
         "favorite_ids": favorite_ids,
     })
 

@@ -244,3 +244,10 @@
     padding: 0;
 }
 
+
+/* Bonus: remember-me checkbox on the login page */
+.login-box input[type="checkbox"] {
+    width: auto;
+    margin: 4px 8px 14px 0;
+    vertical-align: middle;
+}

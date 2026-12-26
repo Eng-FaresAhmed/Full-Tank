@@ -36,6 +36,16 @@ class RoleLoginView(LoginView):
     authentication_form = LoginForm
     redirect_authenticated_user = True
 
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        if form.cleaned_data.get("remember_me"):
+            # Keep the session for 14 days instead of ending it
+            # when the browser closes.
+            self.request.session.set_expiry(60 * 60 * 24 * 14)
+        else:
+            self.request.session.set_expiry(0)
+        return response
+
     def get_success_url(self):
         return self.get_redirect_url() or reverse(home_url_name(self.request.user))
 
